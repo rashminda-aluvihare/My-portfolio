@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Briefcase, Landmark, FileText, Rocket, GitFork, RefreshCw, Layers, BarChart2, Send, Mail } from 'lucide-react';
+import { ArrowRight, Briefcase, Landmark, FileText, Rocket, GitFork, RefreshCw, Layers, BarChart2, Send, Mail, Code2 } from 'lucide-react';
 import profileImg from '../assets/profile.jpg';
 import HeroDotsCanvas from './HeroDotsCanvas';
 
@@ -55,10 +55,6 @@ export default function Hero() {
           <div className="hero-left-content">
             {/* Top Status & Badge Row */}
             <div className="hero-top-status-row">
-              <div className="hero-badge-pill">
-                <FileText size={15} className="hero-badge-icon" />
-                <span>BUSINESS ANALYST</span>
-              </div>
               <div className="hero-status-indicator">
                 <span className="hero-status-pulse-dot" />
                 <span className="hero-status-text">Open to Opportunities</span>
@@ -86,8 +82,12 @@ export default function Hero() {
               </span>
             </p>
 
-            {/* 3 Domain & Capability Badges */}
+            {/* Domain & Capability Badges */}
             <div className="hero-capability-row">
+              <div className="hero-pill-item hero-pill-cyan">
+                <Code2 size={16} className="hero-pill-icon-cyan" />
+                <span>Software Engineering</span>
+              </div>
               <div className="hero-pill-item hero-pill-blue">
                 <BarChart2 size={16} className="hero-pill-icon-blue" />
                 <span>Business Analysis</span>
@@ -430,10 +430,12 @@ export default function Hero() {
           color: #0F172A;
         }
 
+        .hero-pill-cyan { border-color: rgba(6, 182, 212, 0.4); }
         .hero-pill-blue { border-color: rgba(20, 184, 166, 0.35); }
         .hero-pill-indigo { border-color: rgba(15, 118, 110, 0.4); }
         .hero-pill-purple { border-color: rgba(45, 212, 191, 0.35); }
 
+        .hero-pill-icon-cyan { color: #22D3EE; }
         .hero-pill-icon-blue { color: #14B8A6; }
         .hero-pill-icon-indigo { color: #2DD4BF; }
         .hero-pill-icon-purple { color: #14B8A6; }

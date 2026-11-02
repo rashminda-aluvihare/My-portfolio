@@ -67,7 +67,6 @@ export default function About() {
               {/* Bottom Overlapping Curved Podium Card */}
               <div className="about-podium-card">
                 <h3 className="about-podium-name">Rashminda Aluvihare</h3>
-                <p className="about-podium-role">Aspiring Business Analyst &amp; IT Project Manager</p>
               </div>
             </div>
           </div>
