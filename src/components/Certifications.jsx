@@ -369,8 +369,8 @@ export default function Certifications() {
                   objectFit: 'contain',
                   borderRadius: '10px',
                   background: '#FFFFFF',
-                  border: '1px solid rgba(226, 232, 240, 0.9)',
-                  boxShadow: '0 6px 22px rgba(15, 23, 42, 0.08)',
+                  border: '1px solid rgba(228, 228, 231, 0.9)',
+                  boxShadow: '0 6px 22px rgba(9, 9, 11, 0.08)',
                   transition: 'transform 0.3s ease',
                 }}
               />
@@ -381,7 +381,7 @@ export default function Certifications() {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'rgba(15, 23, 42, 0.72)',
+                  background: 'rgba(9, 9, 11, 0.72)',
                   backdropFilter: 'blur(4px)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -395,7 +395,7 @@ export default function Certifications() {
               >
                 <div
                   style={{
-                    background: 'linear-gradient(135deg, #14B8A6, #0F766E)',
+                    background: 'linear-gradient(135deg, #18181B, #27272A)',
                     color: '#FFFFFF',
                     borderRadius: '50%',
                     width: '50px',
@@ -403,7 +403,7 @@ export default function Certifications() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 0 20px rgba(20, 184, 166, 0.6)',
+                    boxShadow: '0 0 20px rgba(24, 24, 27, 0.6)',
                   }}
                 >
                   <Eye size={24} />
@@ -422,19 +422,20 @@ export default function Certifications() {
 
               {/* Certificate Number Badge */}
               <div
+                className="cert-order-badge"
                 style={{
                   position: 'absolute',
                   top: '14px',
                   left: '14px',
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(20, 184, 166, 0.25)',
-                  color: '#14B8A6',
+                  background: 'var(--card-bg)',
+                  border: '1px solid rgba(24, 24, 27, 0.28)',
+                  color: 'var(--color-accent)',
                   padding: '4px 11px',
                   borderRadius: '8px',
                   fontSize: '0.8rem',
                   fontWeight: 800,
                   fontFamily: 'var(--font-display)',
-                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.1)',
+                  boxShadow: '0 2px 10px rgba(9, 9, 11, 0.1)',
                   zIndex: 2,
                 }}
               >
@@ -459,9 +460,9 @@ export default function Certifications() {
                     style={{
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: '#14B8A6',
-                      background: 'rgba(20, 184, 166, 0.1)',
-                      border: '1px solid rgba(20, 184, 166, 0.25)',
+                      color: 'var(--color-accent)',
+                      background: 'var(--color-accent-subtle)',
+                      border: '1px solid rgba(24, 24, 27, 0.28)',
                       padding: '4px 12px',
                       borderRadius: '999px',
                       display: 'inline-flex',
@@ -475,13 +476,13 @@ export default function Certifications() {
                   </span>
                 </div>
 
-                {/* Title - ALWAYS BLACK IN BOTH MODES */}
+                {/* Title (Theme-aware Obsidian / Icy White) */}
                 <h3
                   className="cert-main-title-black"
                   style={{
                     fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)',
                     fontWeight: 800,
-                    color: '#000000',
+                    color: 'var(--color-text-primary)',
                     lineHeight: '1.25',
                     marginBottom: '10px',
                     letterSpacing: '-0.02em',
@@ -496,7 +497,7 @@ export default function Certifications() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
-                    color: '#14B8A6',
+                    color: 'var(--color-accent)',
                     fontWeight: 700,
                     fontSize: '0.98rem',
                     fontFamily: 'var(--font-display)',
@@ -588,13 +589,13 @@ export default function Certifications() {
                       height: '10px',
                       borderRadius: '999px',
                       background: isActive
-                        ? 'linear-gradient(135deg, #14B8A6, #0F766E)'
-                        : 'rgba(203, 213, 225, 0.85)',
+                        ? 'var(--color-accent)'
+                        : 'var(--color-border-hover)',
                       border: 'none',
                       cursor: 'pointer',
                       padding: 0,
                       transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                      boxShadow: isActive ? '0 2px 10px rgba(20, 184, 166, 0.35)' : 'none',
+                      boxShadow: isActive ? '0 2px 10px var(--shadow-color)' : 'none',
                     }}
                   />
                 );
@@ -623,7 +624,7 @@ export default function Certifications() {
               position: 'fixed',
               inset: 0,
               zIndex: 999999,
-              background: 'rgba(15, 23, 42, 0.65)',
+              background: 'rgba(9, 9, 11, 0.65)',
               backdropFilter: 'blur(8px)',
               WebkitBackdropFilter: 'blur(8px)',
               display: 'flex',
@@ -636,9 +637,9 @@ export default function Certifications() {
               onClick={(e) => e.stopPropagation()}
               style={{
                 height: '100vh',
-                background: '#F8FAFC',
-                borderLeft: '1px solid rgba(226, 232, 240, 0.95)',
-                boxShadow: '-15px 0 50px rgba(15, 23, 42, 0.25)',
+                background: '#F4F4F5',
+                borderLeft: '1px solid rgba(228, 228, 231, 0.95)',
+                boxShadow: '-15px 0 50px rgba(9, 9, 11, 0.25)',
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
@@ -650,7 +651,7 @@ export default function Certifications() {
                 className="cert-drawer-header"
                 style={{
                   background: '#FFFFFF',
-                  borderBottom: '1px solid rgba(226, 232, 240, 0.9)',
+                  borderBottom: '1px solid rgba(228, 228, 231, 0.9)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -673,13 +674,13 @@ export default function Certifications() {
                     </h3>
                     <span
                       style={{
-                        background: 'rgba(20, 184, 166, 0.1)',
-                        color: '#14B8A6',
+                        background: 'rgba(24, 24, 27, 0.1)',
+                        color: '#18181B',
                         fontSize: '0.78rem',
                         fontWeight: 800,
                         padding: '3px 10px',
                         borderRadius: '999px',
-                        border: '1px solid rgba(20, 184, 166, 0.25)',
+                        border: '1px solid rgba(24, 24, 27, 0.25)',
                         fontFamily: 'var(--font-display)',
                         whiteSpace: 'nowrap',
                       }}
@@ -687,7 +688,7 @@ export default function Certifications() {
                       {certifications.length} Credentials
                     </span>
                   </div>
-                  <p style={{ margin: '4px 0 0', color: '#64748B', fontSize: '0.84rem' }}>
+                  <p style={{ margin: '4px 0 0', color: '#71717A', fontSize: '0.84rem' }}>
                     Verified academic and technical qualifications
                   </p>
                 </div>
@@ -734,7 +735,7 @@ export default function Certifications() {
                       background: 'var(--color-surface, #FFFFFF)',
                       border: '1px solid var(--color-border)',
                       overflow: 'hidden',
-                      boxShadow: '0 4px 18px rgba(15, 23, 42, 0.04)',
+                      boxShadow: '0 4px 18px rgba(9, 9, 11, 0.04)',
                       display: 'flex',
                       flexDirection: 'column',
                       transition: 'all 0.25s ease',
@@ -750,7 +751,7 @@ export default function Certifications() {
                         height: '240px',
                         minHeight: '240px',
                         flexShrink: 0,
-                        background: 'var(--color-bg, #F1F5F9)',
+                        background: 'var(--color-bg, #F4F4F5)',
                         borderBottom: '1px solid var(--color-border)',
                         cursor: 'pointer',
                         overflow: 'hidden',
@@ -771,8 +772,8 @@ export default function Certifications() {
                           objectFit: 'contain',
                           borderRadius: '8px',
                           background: '#FFFFFF',
-                          border: '1px solid rgba(226, 232, 240, 0.9)',
-                          boxShadow: '0 4px 16px rgba(15, 23, 42, 0.08)',
+                          border: '1px solid rgba(228, 228, 231, 0.9)',
+                          boxShadow: '0 4px 16px rgba(9, 9, 11, 0.08)',
                           transition: 'transform 0.3s ease',
                         }}
                       />
@@ -783,7 +784,7 @@ export default function Certifications() {
                         style={{
                           position: 'absolute',
                           inset: 0,
-                          background: 'rgba(15, 23, 42, 0.72)',
+                          background: 'rgba(9, 9, 11, 0.72)',
                           backdropFilter: 'blur(4px)',
                           display: 'flex',
                           alignItems: 'center',
@@ -808,14 +809,14 @@ export default function Certifications() {
                           top: '12px',
                           left: '12px',
                           background: '#FFFFFF',
-                          border: '1px solid rgba(20, 184, 166, 0.25)',
-                          color: '#14B8A6',
+                          border: '1px solid rgba(24, 24, 27, 0.25)',
+                          color: '#18181B',
                           padding: '3px 9px',
                           borderRadius: '6px',
                           fontSize: '0.74rem',
                           fontWeight: 800,
                           fontFamily: 'var(--font-display)',
-                          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.08)',
+                          boxShadow: '0 2px 8px rgba(9, 9, 11, 0.08)',
                           zIndex: 2,
                         }}
                       >
@@ -839,9 +840,9 @@ export default function Certifications() {
                           style={{
                             fontSize: '0.74rem',
                             fontWeight: 700,
-                            color: '#14B8A6',
-                            background: 'rgba(20, 184, 166, 0.1)',
-                            border: '1px solid rgba(20, 184, 166, 0.25)',
+                            color: '#18181B',
+                            background: 'rgba(24, 24, 27, 0.1)',
+                            border: '1px solid rgba(24, 24, 27, 0.25)',
                             padding: '3px 9px',
                             borderRadius: '999px',
                             display: 'inline-flex',
@@ -857,7 +858,7 @@ export default function Certifications() {
                         <span
                           style={{
                             fontSize: '0.78rem',
-                            color: '#64748B',
+                            color: '#71717A',
                             fontWeight: 600,
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -888,7 +889,7 @@ export default function Certifications() {
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
-                          color: '#14B8A6',
+                          color: '#18181B',
                           fontWeight: 700,
                           fontSize: '0.86rem',
                           marginBottom: '16px',
@@ -947,12 +948,12 @@ export default function Certifications() {
                           style={{
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            background: selectedCertIndex === index ? 'rgba(20, 184, 166, 0.12)' : '#F1F5F9',
+                            background: selectedCertIndex === index ? 'rgba(24, 24, 27, 0.12)' : '#F4F4F5',
                             border:
                               selectedCertIndex === index
-                                ? '1px solid #14B8A6'
-                                : '1px solid rgba(226, 232, 240, 0.9)',
-                            color: selectedCertIndex === index ? '#14B8A6' : '#475569',
+                                ? '1px solid #18181B'
+                                : '1px solid rgba(228, 228, 231, 0.9)',
+                            color: selectedCertIndex === index ? '#18181B' : '#3F3F46',
                             fontSize: '0.82rem',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -974,14 +975,14 @@ export default function Certifications() {
                 className="cert-drawer-footer"
                 style={{
                   background: '#FFFFFF',
-                  borderTop: '1px solid rgba(226, 232, 240, 0.9)',
+                  borderTop: '1px solid rgba(228, 228, 231, 0.9)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   flexShrink: 0,
                 }}
               >
-                <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 500 }}>
+                <span style={{ fontSize: '0.82rem', color: '#71717A', fontWeight: 500 }}>
                   Showing {certifications.length} of {certifications.length} credentials
                 </span>
                 <button
@@ -989,7 +990,7 @@ export default function Certifications() {
                   style={{
                     padding: '8px 20px',
                     borderRadius: '999px',
-                    background: '#0F172A',
+                    background: '#09090B',
                     color: '#FFFFFF',
                     border: 'none',
                     fontWeight: 700,
@@ -998,8 +999,8 @@ export default function Certifications() {
                     fontFamily: 'var(--font-display)',
                     transition: 'background 0.2s ease',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#14B8A6')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = '#0F172A')}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = '#18181B')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = '#09090B')}
                 >
                   Done
                 </button>
@@ -1017,7 +1018,7 @@ export default function Certifications() {
               position: 'fixed',
               inset: 0,
               zIndex: 9999999,
-              background: 'rgba(15, 23, 42, 0.94)',
+              background: 'rgba(9, 9, 11, 0.94)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               display: 'flex',
@@ -1054,14 +1055,14 @@ export default function Certifications() {
                       gap: '6px',
                       padding: '8px 16px',
                       borderRadius: '999px',
-                      background: 'linear-gradient(135deg, #14B8A6, #0F766E)',
+                      background: 'linear-gradient(135deg, #18181B, #27272A)',
                       color: '#FFFFFF',
                       fontWeight: 700,
                       fontSize: '0.84rem',
                       textDecoration: 'none',
                       transition: 'all 0.2s ease',
                       fontFamily: 'var(--font-display)',
-                      boxShadow: '0 2px 10px rgba(20, 184, 166, 0.4)',
+                      boxShadow: '0 2px 10px rgba(24, 24, 27, 0.4)',
                     }}
                     title="Verify online credential"
                   >
@@ -1186,8 +1187,8 @@ export default function Certifications() {
                   fontFamily: 'var(--font-display)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#14B8A6';
-                  e.currentTarget.style.borderColor = '#14B8A6';
+                  e.currentTarget.style.background = '#18181B';
+                  e.currentTarget.style.borderColor = '#18181B';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
@@ -1221,28 +1222,30 @@ export default function Certifications() {
           align-items: stretch;
         }
         .cert-showcase-img-box {
-          border-right: 1px solid rgba(226, 232, 240, 0.85);
+          border-right: 1px solid var(--color-border);
           border-bottom: none;
         }
         .cert-showcase-body {
           padding: clamp(24px, 3.5vw, 36px);
           display: flex;
           flex-direction: column;
-          justifyContent: space-between;
+          justify-content: space-between;
           gap: 22px;
-          background: #FFFFFF !important;
+          background: var(--card-bg) !important;
         }
         [data-theme="dark"] .cert-showcase-body {
-          background: #FFFFFF !important;
+          background: #141417 !important;
         }
         .cert-main-title-black,
-        .cert-drawer-title-black,
+        .cert-drawer-title-black {
+          color: #09090B !important;
+        }
         [data-theme="dark"] .cert-main-title-black,
         [data-theme="dark"] .cert-drawer-title-black,
         [data-theme="dark"] .single-cert-showcase h3,
         [data-theme="dark"] .single-cert-showcase .cert-showcase-body h3,
         [data-theme="dark"] .cert-drawer-card h4 {
-          color: #000000 !important;
+          color: #F4F4F5 !important;
         }
         .cert-showcase-actions {
           display: flex;
@@ -1282,7 +1285,7 @@ export default function Certifications() {
             min-height: 220px !important;
             height: 260px !important;
             border-right: none !important;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
+            border-bottom: 1px solid rgba(228, 228, 231, 0.85) !important;
             padding: 12px !important;
           }
           .cert-showcase-body {
@@ -1383,7 +1386,7 @@ export default function Certifications() {
           height: 44px;
           border-radius: 50%;
           background: #FFFFFF;
-          border: 1px solid rgba(226, 232, 240, 0.95);
+          border: 1px solid rgba(228, 228, 231, 0.95);
           color: #1E293B;
           display: flex;
           align-items: center;
@@ -1400,20 +1403,20 @@ export default function Certifications() {
           right: -22px;
         }
         .cert-side-nav-btn:hover {
-          background: #14B8A6;
+          background: #18181B;
           color: #FFFFFF;
-          border-color: #14B8A6;
+          border-color: #18181B;
           transform: translateY(-50%) scale(1.08);
-          box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
+          box-shadow: 0 6px 20px rgba(24, 24, 27, 0.35);
         }
         [data-theme="dark"] .cert-side-nav-btn {
-          background: #111C22;
-          border-color: #1E3A3A;
-          color: #F8FAFC;
+          background: #141417;
+          border-color: #27272A;
+          color: #F4F4F5;
         }
         [data-theme="dark"] .cert-side-nav-btn:hover {
-          background: #14B8A6;
-          border-color: #14B8A6;
+          background: #18181B;
+          border-color: #18181B;
           color: #FFFFFF;
         }
         .cert-bottom-nav-arrow {
@@ -1473,7 +1476,7 @@ const navArrowStyle = {
   position: 'absolute',
   top: '50%',
   transform: 'translateY(-50%)',
-  background: 'rgba(15, 23, 42, 0.88)',
+  background: 'rgba(9, 9, 11, 0.88)',
   border: '1px solid rgba(255, 255, 255, 0.2)',
   color: '#ffffff',
   width: '46px',

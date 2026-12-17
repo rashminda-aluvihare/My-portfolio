@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Monochrome Editorial Custom Cursor
+   Adaptive difference-blended precision dot + smooth trailing orbital ring.
+   Active ONLY on desktop/laptop devices with fine pointer & hover support.
+   ========================================================================== */
+
+.editorial-cursor-layer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  /* Restore crisp native text caret inside form inputs */
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
+
+  .editorial-cursor-layer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99999999;
+    overflow: hidden;
+  }
+
+  /* ── Inner Precision Core Dot (auto-inverts over Light & Dark elements!) ── */
+  .editorial-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    mix-blend-mode: difference;
+    transition: opacity 0.22s ease;
+  }
+
+  .editorial-cursor-dot.is-visible {
+    opacity: 1;
+  }
+
+  .editorial-cursor-dot-inner {
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    margin-top: -3.5px;
+    border-radius: 9999px;
+    background: #ffffff;
+    transition:
+      width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      margin 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s ease;
+  }
+
+  .editorial-cursor-dot[data-mode="pointer"] .editorial-cursor-dot-inner {
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+  }
+
+  .editorial-cursor-dot[data-mode="media"] .editorial-cursor-dot-inner,
+  .editorial-cursor-dot[data-mode="text"] .editorial-cursor-dot-inner {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .editorial-cursor-dot.is-pressed .editorial-cursor-dot-inner {
+    transform: scale(0.65);
+  }
+
+  /* ── Outer Trailing Orbital Ring ── */
+  .editorial-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.26s ease;
+  }
+
+  .editorial-cursor-ring.is-visible {
+    opacity: 1;
+  }
+
+  .editorial-cursor-ring-inner {
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 9999px;
+    border: 1.25px solid rgba(10, 10, 10, 0.42);
+    background: rgba(10, 10, 10, 0.02);
+    box-shadow: 0 0 18px rgba(10, 10, 10, 0.06);
+    transition:
+      width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      margin 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.22s ease;
+  }
+
+  [data-theme="dark"] .editorial-cursor-ring-inner {
+    border-color: rgba(250, 250, 250, 0.48);
+    background: rgba(250, 250, 250, 0.03);
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Interactive Hover State (Links, Buttons, Pills) */
+  .editorial-cursor-ring[data-mode="pointer"] .editorial-cursor-ring-inner {
+    width: 50px;
+    height: 50px;
+    margin-left: -25px;
+    margin-top: -25px;
+    border-color: rgba(10, 10, 10, 0.72);
+    background: rgba(10, 10, 10, 0.07);
+    box-shadow: 0 0 24px rgba(10, 10, 10, 0.12);
+  }
+
+  [data-theme="dark"] .editorial-cursor-ring[data-mode="pointer"] .editorial-cursor-ring-inner {
+    border-color: rgba(250, 250, 250, 0.85);
+    background: rgba(250, 250, 250, 0.09);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.14);
+  }
+
+  /* Media / Project Banner / Portrait Hover State */
+  .editorial-cursor-ring[data-mode="media"] .editorial-cursor-ring-inner {
+    width: 66px;
+    height: 66px;
+    margin-left: -33px;
+    margin-top: -33px;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(9, 9, 11, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  }
+
+  [data-theme="dark"] .editorial-cursor-ring[data-mode="media"] .editorial-cursor-ring-inner {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(250, 250, 250, 0.92);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Text Input State: softly recede so native text I-beam is unobstructed */
+  .editorial-cursor-ring[data-mode="text"] .editorial-cursor-ring-inner {
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    opacity: 0.28;
+  }
+
+  /* Press Tactile Squeeze */
+  .editorial-cursor-ring.is-pressed .editorial-cursor-ring-inner {
+    transform: scale(0.82);
+  }
+
+  /* Micro Editorial Label inside Media Ring */
+  .editorial-cursor-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fafafa;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+
+  [data-theme="dark"] .editorial-cursor-label {
+    color: #09090b;
+  }
+
+  .editorial-cursor-ring[data-mode="media"] .editorial-cursor-label {
+    opacity: 1;
+  }
+
+  /* Click Ripple Pulse */
+  .editorial-cursor-ripple {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(10, 10, 10, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  [data-theme="dark"] .editorial-cursor-ripple {
+    border-color: rgba(250, 250, 250, 0.6);
+  }
+
+  .editorial-cursor-ripple.is-pulsing {
+    animation: editorialCursorRipple 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes editorialCursorRipple {
+    0% {
+      opacity: 0.75;
+      width: 16px;
+      height: 16px;
+      margin-left: -8px;
+      margin-top: -8px;
+    }
+    100% {
+      opacity: 0;
+      width: 62px;
+      height: 62px;
+      margin-left: -31px;
+      margin-top: -31px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-cursor-ring-inner,
+  .editorial-cursor-dot-inner,
+  .editorial-cursor-label {
+    transition: none !important;
+  }
+  .editorial-cursor-ripple {
+    display: none !important;
+  }
+}

@@ -42,12 +42,12 @@ export default function FullPortfolioBackground() {
       });
     }
 
-    // Drifting ambient color orbs
+    // Drifting ambient color orbs (monochrome graphite / silver matching Home)
     const orbs = [
-      { x: width * 0.2, y: height * 0.25, r: 380, vx: 0.18, vy: 0.12, darkColor: 'rgba(20, 184, 166, 0.16)', lightColor: 'rgba(20, 184, 166, 0.08)' },
-      { x: width * 0.8, y: height * 0.65, r: 420, vx: -0.15, vy: -0.16, darkColor: 'rgba(15, 118, 110, 0.15)', lightColor: 'rgba(15, 118, 110, 0.07)' },
-      { x: width * 0.5, y: height * 0.85, r: 350, vx: 0.12, vy: -0.14, darkColor: 'rgba(45, 212, 191, 0.12)', lightColor: 'rgba(45, 212, 191, 0.06)' },
-      { x: width * 0.85, y: height * 0.2, r: 300, vx: -0.12, vy: 0.1, darkColor: 'rgba(30, 58, 58, 0.18)', lightColor: 'rgba(30, 58, 58, 0.08)' },
+      { x: width * 0.2, y: height * 0.25, r: 380, vx: 0.18, vy: 0.12, darkColor: 'rgba(228, 228, 231, 0.08)', lightColor: 'rgba(24, 24, 27, 0.05)' },
+      { x: width * 0.8, y: height * 0.65, r: 420, vx: -0.15, vy: -0.16, darkColor: 'rgba(161, 161, 170, 0.08)', lightColor: 'rgba(82, 82, 91, 0.045)' },
+      { x: width * 0.5, y: height * 0.85, r: 350, vx: 0.12, vy: -0.14, darkColor: 'rgba(255, 255, 255, 0.06)', lightColor: 'rgba(113, 113, 122, 0.04)' },
+      { x: width * 0.85, y: height * 0.2, r: 300, vx: -0.12, vy: 0.1, darkColor: 'rgba(63, 63, 70, 0.14)', lightColor: 'rgba(24, 24, 27, 0.05)' },
     ];
 
     let mouseX = -1000;
@@ -81,7 +81,7 @@ export default function FullPortfolioBackground() {
         const baseColor = isDark ? orb.darkColor : orb.lightColor;
         const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
         grad.addColorStop(0, baseColor);
-        grad.addColorStop(0.65, baseColor.replace(/[\d\.]+\)$/, isDark ? '0.04)' : '0.02)'));
+        grad.addColorStop(0.65, baseColor.replace(/[\d.]+\)$/, isDark ? '0.04)' : '0.02)'));
         grad.addColorStop(1, 'transparent');
 
         ctx.fillStyle = grad;
@@ -115,10 +115,10 @@ export default function FullPortfolioBackground() {
           const p2 = particles[j];
           const dist2 = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (dist2 < 115) {
-            const lineAlpha = (1 - dist2 / 115) * (isDark ? 0.22 : 0.14);
+            const lineAlpha = (1 - dist2 / 115) * (isDark ? 0.24 : 0.16);
             ctx.strokeStyle = isDark
-              ? `rgba(45, 212, 191, ${lineAlpha})`
-              : `rgba(20, 184, 166, ${lineAlpha})`;
+              ? `rgba(228, 228, 231, ${lineAlpha})`
+              : `rgba(24, 24, 27, ${lineAlpha})`;
             ctx.lineWidth = isDark ? 0.9 : 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -130,8 +130,8 @@ export default function FullPortfolioBackground() {
         // Draw particle dot
         const pulse = Math.sin(clock + p.phase) * 0.25 + 0.75;
         ctx.fillStyle = isDark
-          ? `rgba(45, 212, 191, ${p.alpha * pulse * 0.85})`
-          : `rgba(20, 184, 166, ${p.alpha * pulse * 0.55})`;
+          ? `rgba(228, 228, 231, ${p.alpha * pulse * 0.88})`
+          : `rgba(24, 24, 27, ${p.alpha * pulse * 0.62})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -140,8 +140,8 @@ export default function FullPortfolioBackground() {
         if (p.sparkle && pulse > 0.82) {
           const starLen = p.radius * 3.4;
           ctx.strokeStyle = isDark
-            ? `rgba(248, 250, 252, ${(pulse - 0.82) * 1.2})`
-            : `rgba(20, 184, 166, ${(pulse - 0.82) * 0.8})`;
+            ? `rgba(250, 250, 250, ${(pulse - 0.82) * 1.2})`
+            : `rgba(24, 24, 27, ${(pulse - 0.82) * 0.8})`;
           ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(p.x - starLen, p.y);
@@ -180,7 +180,7 @@ export default function FullPortfolioBackground() {
         position: 'fixed',
         inset: 0,
         pointerEvents: 'none',
-        zIndex: 0,
+        zIndex: 1,
         overflow: 'hidden',
       }}
     >
@@ -208,11 +208,11 @@ export default function FullPortfolioBackground() {
 
       <style>{`
         .portfolio-bg-grid {
-          background-image: radial-gradient(rgba(20, 184, 166, 0.08) 1.2px, transparent 1.2px);
+          background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1.2px, transparent 1.2px);
           background-size: 30px 30px;
         }
         [data-theme="dark"] .portfolio-bg-grid {
-          background-image: radial-gradient(rgba(45, 212, 191, 0.10) 1.2px, transparent 1.2px);
+          background-image: radial-gradient(rgba(228, 228, 231, 0.10) 1.2px, transparent 1.2px);
           background-size: 30px 30px;
         }
       `}</style>

@@ -2,10 +2,9 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 
-export default function Navbar({ theme = 'dark', toggleTheme }) {
+export default function Navbar({ theme = 'light', toggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
 
   const isDark = theme === 'dark';
 
@@ -22,15 +21,9 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
     { label: 'Contact', href: '#contact' },
   ];
 
-  // Track active section and scroll state
+  // Track active section while scrolling
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-
       const sections = ['home', 'about', 'experience', 'projects', 'education', 'certifications', 'skills', 'activities', 'blogs', 'contact'];
       const scrollPos = window.scrollY + 200;
 
@@ -68,28 +61,28 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
       className="portfolio-navbar"
       style={{
         position: 'fixed',
-        top: '16px',
+        top: '18px',
         left: '50%',
         transform: 'translateX(-50%)',
         width: 'max-content',
-        maxWidth: '92%',
+        maxWidth: '94%',
         zIndex: isOpen ? 99996 : 1000,
-        borderRadius: '999px',
-        padding: scrolled ? '7px 18px' : '9px 22px',
+        borderRadius: '9999px',
+        padding: '4px 8px 4px 12px',
         background: isDark
-          ? scrolled ? 'rgba(17, 28, 34, 0.96)' : 'rgba(17, 28, 34, 0.90)'
-          : scrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.88)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.95)',
-        boxShadow: isDark
-          ? scrolled ? '0 12px 34px rgba(0, 0, 0, 0.55)' : '0 6px 22px rgba(0, 0, 0, 0.35)'
-          : scrolled ? '0 10px 30px rgba(15, 23, 42, 0.08)' : '0 4px 18px rgba(15, 23, 42, 0.04)',
+          ? 'rgba(14, 14, 17, 0.78)'
+          : 'rgba(255, 255, 255, 0.72)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        border: isDark
+          ? '1px solid rgba(250, 250, 250, 0.12)'
+          : '1px solid rgba(10, 10, 10, 0.08)',
+        boxShadow: 'none',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '14px',
-        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+        gap: '10px',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease',
       }}
     >
       {/* Desktop Navigation Items */}
@@ -98,14 +91,15 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '16px',
+          gap: '8px',
         }}
       >
         <ul
           style={{
             display: 'flex',
+            alignItems: 'center',
             listStyle: 'none',
-            gap: '14px',
+            gap: '2px',
             margin: 0,
             padding: 0,
           }}
@@ -115,42 +109,41 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
             const isActive = activeSection === sectionName;
 
             const linkColor = isDark
-              ? isActive ? '#14B8A6' : '#94A3B8'
-              : isActive ? '#14B8A6' : '#475569';
+              ? isActive ? '#FAFAFA' : 'rgba(250, 250, 250, 0.72)'
+              : isActive ? '#0A0A0A' : 'rgba(10, 10, 10, 0.72)';
 
             return (
               <li key={item.label}>
                 <a
                   href={item.href}
                   style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: '38px',
+                    padding: '0 11px',
+                    borderRadius: '9999px',
                     color: linkColor,
+                    background: isActive
+                      ? isDark ? 'rgba(250, 250, 250, 0.14)' : 'rgba(10, 10, 10, 0.07)'
+                      : 'transparent',
                     textDecoration: 'none',
-                    fontWeight: isActive ? 700 : 500,
-                    fontSize: '0.88rem',
-                    transition: 'all 0.2s ease',
+                    fontWeight: isActive ? 500 : 400,
+                    fontSize: '0.875rem',
+                    letterSpacing: '-0.01em',
+                    transition: 'opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease',
                     position: 'relative',
-                    padding: '6px 4px',
-                    fontFamily: 'var(--font-display)',
-                    letterSpacing: '0.01em',
+                    fontFamily: "var(--font-albert-sans, 'Albert Sans', sans-serif)",
+                    whiteSpace: 'nowrap',
                   }}
-                  onMouseEnter={(e) => (e.target.style.color = '#14B8A6')}
-                  onMouseLeave={(e) => (e.target.style.color = linkColor)}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.opacity = '0.65';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.opacity = '1';
+                  }}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        bottom: '-2px',
-                        left: '4px',
-                        right: '4px',
-                        height: '2px',
-                        background: '#2DD4BF',
-                        borderRadius: '2px',
-                        boxShadow: '0 0 10px rgba(45, 212, 191, 0.7)',
-                      }}
-                    />
-                  )}
                 </a>
               </li>
             );
@@ -169,24 +162,26 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
               justifyContent: 'center',
               width: '36px',
               height: '36px',
-              borderRadius: '50%',
-              background: isDark ? '#16252E' : 'rgba(241, 245, 249, 0.95)',
-              border: isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.9)',
-              color: isDark ? '#F59E0B' : '#475569',
+              borderRadius: '9999px',
+              background: isDark ? 'rgba(250, 250, 250, 0.08)' : 'rgba(255, 255, 255, 0.58)',
+              border: isDark
+                ? '1px solid rgba(250, 250, 250, 0.10)'
+                : '1px solid rgba(15, 23, 42, 0.06)',
+              color: isDark ? '#F59E0B' : 'rgba(9, 9, 11, 0.78)',
               cursor: 'pointer',
-              transition: 'all 0.25s ease',
-              boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(15,23,42,0.04)',
+              transition: 'transform 0.2s ease, opacity 0.2s ease',
+              boxShadow: 'none',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'rotate(20deg) scale(1.08)';
-              e.currentTarget.style.color = isDark ? '#FBBF24' : '#14B8A6';
+              e.currentTarget.style.transform = 'rotate(18deg)';
+              e.currentTarget.style.opacity = '0.75';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'none';
-              e.currentTarget.style.color = isDark ? '#F59E0B' : '#475569';
+              e.currentTarget.style.opacity = '1';
             }}
           >
-            {isDark ? <Sun size={17} strokeWidth={2.4} /> : <Moon size={16} strokeWidth={2.3} />}
+            {isDark ? <Sun size={16} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />}
           </button>
         )}
 
@@ -196,25 +191,32 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: '38px',
             gap: '6px',
-            background: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 100%)',
-            color: '#FFFFFF',
+            background: isDark ? '#FAFAFA' : '#0A0A0A',
+            border: isDark
+              ? '1px solid #FAFAFA'
+              : '1px solid #0A0A0A',
+            color: isDark ? '#09090B' : '#FFFFFF',
             textDecoration: 'none',
-            fontSize: '0.82rem',
-            fontWeight: 700,
-            padding: '8px 18px',
-            borderRadius: '999px',
-            transition: 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
-            boxShadow: '0 3px 12px rgba(20, 184, 166, 0.35)',
-            fontFamily: 'var(--font-display)',
+            fontSize: '0.855rem',
+            fontWeight: 500,
+            letterSpacing: '-0.015em',
+            padding: '0 16px',
+            borderRadius: '9999px',
+            transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease',
+            boxShadow: isDark
+              ? 'none'
+              : '0 4px 14px rgba(9, 9, 11, 0.06)',
+            fontFamily: "var(--font-albert-sans, 'Albert Sans', sans-serif)",
+            whiteSpace: 'nowrap',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.04)';
-            e.currentTarget.style.boxShadow = '0 6px 18px rgba(20, 184, 166, 0.5)';
+            e.currentTarget.style.transform = 'translateY(-1px)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.boxShadow = '0 3px 12px rgba(20, 184, 166, 0.35)';
           }}
         >
           <span>Get in Touch</span>
@@ -231,12 +233,12 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               style={{
-                background: isDark ? '#16252E' : 'rgba(241, 245, 249, 0.95)',
+                background: isDark ? '#1C1C21' : '#F4F4F5',
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
-                border: isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.95)',
+                border: isDark ? '1px solid #27272A' : '1px solid rgba(9, 9, 11, 0.08)',
                 cursor: 'pointer',
-                color: isDark ? '#F59E0B' : '#475569',
+                color: isDark ? '#F59E0B' : '#3F3F46',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -256,15 +258,15 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
             onClick={() => setIsOpen(!isOpen)}
             style={{
               background: isOpen
-                ? '#14B8A6'
-                : isDark ? '#16252E' : 'rgba(255, 255, 255, 0.95)',
+                ? '#18181B'
+                : isDark ? '#1C1C21' : 'rgba(255, 255, 255, 0.92)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               border: isOpen
-                ? '1px solid #14B8A6'
-                : isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.95)',
+                ? '1px solid #18181B'
+                : isDark ? '1px solid #27272A' : '1px solid rgba(9, 9, 11, 0.08)',
               cursor: 'pointer',
-              color: isOpen ? '#FFFFFF' : isDark ? '#F8FAFC' : '#0F172A',
+              color: isOpen ? '#FFFFFF' : isDark ? '#F4F4F5' : '#09090B',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -289,7 +291,7 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
             style={{
               position: 'fixed',
               inset: 0,
-              background: isDark ? 'rgba(5, 12, 16, 0.72)' : 'rgba(15, 23, 42, 0.45)',
+              background: isDark ? 'rgba(6, 13, 21, 0.72)' : 'rgba(9, 9, 11, 0.42)',
               backdropFilter: 'blur(6px)',
               WebkitBackdropFilter: 'blur(6px)',
               zIndex: 99990,
@@ -306,13 +308,13 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
             margin: '0 auto',
             maxHeight: 'calc(100vh - 80px)',
             overflowY: 'auto',
-            background: isDark ? '#111C22' : '#FFFFFF',
-            border: isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.95)',
+            background: isDark ? '#141417' : '#FFFFFF',
+            border: isDark ? '1px solid #27272A' : '1px solid rgba(9, 9, 11, 0.09)',
             borderRadius: '20px',
             padding: '16px 14px',
             boxShadow: isDark
               ? '0 20px 45px rgba(0, 0, 0, 0.75)'
-              : '0 20px 45px rgba(15, 23, 42, 0.16)',
+              : '0 20px 45px rgba(9, 9, 11, 0.14)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -322,17 +324,17 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
         >
           {/* Header inside drawer with quick dismissal */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px 6px' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', color: '#14B8A6', textTransform: 'uppercase', fontFamily: 'var(--font-display)' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', color: '#18181B', textTransform: 'uppercase', fontFamily: 'var(--font-display)' }}>
               Navigation Menu
             </span>
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Close menu"
               style={{
-                background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-                border: isDark ? '1px solid #1E3A3A' : '1px solid rgba(226, 232, 240, 0.9)',
+                background: isDark ? 'rgba(255,255,255,0.06)' : '#F4F4F5',
+                border: isDark ? '1px solid #27272A' : '1px solid rgba(9, 9, 11, 0.08)',
                 cursor: 'pointer',
-                color: isDark ? '#94A3B8' : '#64748B',
+                color: isDark ? '#A1A1AA' : '#71717A',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
@@ -373,18 +375,18 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
                       justifyContent: 'space-between',
                       minHeight: '48px',
                       color: isActive
-                        ? '#14B8A6'
-                        : isDark ? '#F8FAFC' : '#0F172A',
+                        ? isDark ? '#D4D4D8' : '#18181B'
+                        : isDark ? '#F4F4F5' : '#09090B',
                       fontWeight: isActive ? 700 : 600,
                       textDecoration: 'none',
                       fontSize: '0.98rem',
                       padding: '10px 16px',
                       borderRadius: '12px',
                       background: isActive
-                        ? isDark ? 'rgba(20, 184, 166, 0.16)' : 'rgba(20, 184, 166, 0.1)'
+                        ? isDark ? 'rgba(161, 161, 170, 0.14)' : 'rgba(24, 24, 27, 0.09)'
                         : 'transparent',
                       border: isActive
-                        ? '1px solid rgba(20, 184, 166, 0.35)'
+                        ? '1px solid rgba(24, 24, 27, 0.28)'
                         : '1px solid transparent',
                       fontFamily: 'var(--font-display)',
                       transition: 'all 0.15s ease',
@@ -397,12 +399,12 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
                           width: '8px',
                           height: '8px',
                           borderRadius: '50%',
-                          background: '#14B8A6',
-                          boxShadow: '0 0 10px rgba(20, 184, 166, 0.8)',
+                          background: isDark ? '#D4D4D8' : '#18181B',
+                          boxShadow: isDark ? '0 0 10px rgba(161, 161, 170, 0.7)' : '0 0 8px rgba(24, 24, 27, 0.5)',
                         }}
                       />
                     ) : (
-                      <span style={{ color: isDark ? '#475569' : '#CBD5E1', fontSize: '0.82rem' }}>→</span>
+                      <span style={{ color: isDark ? '#71717A' : '#9EB1C4', fontSize: '0.82rem' }}>→</span>
                     )}
                   </a>
                 </li>
@@ -413,7 +415,7 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
           <div
             style={{
               height: '1px',
-              background: isDark ? '#1E3A3A' : 'rgba(226, 232, 240, 0.9)',
+              background: isDark ? '#27272A' : 'rgba(9, 9, 11, 0.08)',
               margin: '2px 0',
             }}
           />
@@ -427,7 +429,9 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
               justifyContent: 'center',
               gap: '8px',
               minHeight: '48px',
-              background: 'linear-gradient(135deg, #14B8A6, #0F766E)',
+              background: isDark
+                ? 'linear-gradient(135deg, #18181B, #27272A)'
+                : '#09090B',
               color: '#FFFFFF',
               textDecoration: 'none',
               fontWeight: 700,
@@ -436,7 +440,9 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
               borderRadius: '14px',
               textAlign: 'center',
               fontFamily: 'var(--font-display)',
-              boxShadow: '0 4px 16px rgba(20, 184, 166, 0.4)',
+              boxShadow: isDark
+                ? '0 4px 16px rgba(24, 24, 27, 0.38)'
+                : '0 6px 18px rgba(9, 9, 11, 0.18)',
             }}
           >
             <span>Get in Touch</span>
@@ -447,16 +453,29 @@ export default function Navbar({ theme = 'dark', toggleTheme }) {
       )}
 
       <style>{`
+        @media (min-width: 1025px) and (max-width: 1240px) {
+          nav.portfolio-navbar {
+            padding: 4px 8px !important;
+            gap: 6px !important;
+          }
+          nav.portfolio-navbar .nav-links-desktop {
+            gap: 5px !important;
+          }
+          nav.portfolio-navbar .nav-links-desktop ul a {
+            padding: 0 7px !important;
+            font-size: 0.81rem !important;
+          }
+        }
         @media (max-width: 1024px) {
           nav.portfolio-navbar {
-            top: 14px !important;
-            right: 14px !important;
+            top: max(12px, env(safe-area-inset-top)) !important;
+            right: 12px !important;
             left: auto !important;
             transform: none !important;
             width: auto !important;
             max-width: max-content !important;
-            border-radius: 999px !important;
-            padding: 6px 8px !important;
+            border-radius: 9999px !important;
+            padding: 5px 6px !important;
             box-sizing: border-box !important;
           }
           .nav-links-desktop {

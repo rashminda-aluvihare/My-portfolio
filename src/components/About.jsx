@@ -1,5 +1,5 @@
 import React from 'react';
-import aboutProfileImg from '../assets/image34354.jpeg';
+import aboutProfileImg from '../assets/about-profile.jpg';
 
 /**
  * About Component
@@ -27,46 +27,39 @@ export default function About() {
       style={{
         position: 'relative',
         overflow: 'hidden',
-        padding: '95px 0',
       }}
     >
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="about-custom-grid">
-          {/* ── Left Column: Geometric Modern Portrait Composition ── */}
+          {/* ── Left Column: Architectural Editorial Portrait Frame ── */}
           <div className="about-visual-column">
-            <div className="about-portrait-stage">
-              {/* Geometric Accent 1: Triangular / Diamond Dot Grid (Top Left) */}
-              <div className="about-geom-dots" aria-hidden="true">
-                {[...Array(20)].map((_, i) => (
-                  <span key={i} className="geom-dot" />
-                ))}
-              </div>
+            <div className="about-editorial-stage">
+              {/* Soft Ambient Halo Behind Frame */}
+              <div className="about-editorial-glow" aria-hidden="true" />
 
-              {/* Geometric Accent 2: Diagonal Striped Circle (Top Right) */}
-              <div className="about-geom-striped-circle" aria-hidden="true" />
+              {/* Precision Corner Calibration Brackets */}
+              <span className="about-corner about-corner--tl" aria-hidden="true" />
+              <span className="about-corner about-corner--br" aria-hidden="true" />
 
-              {/* Geometric Accent 3: Blue Plus / Cross Markers */}
-              <div className="about-geom-cross cross-top-right" aria-hidden="true">×</div>
-              <div className="about-geom-cross cross-bottom-left" aria-hidden="true">×</div>
-              <div className="about-geom-cross cross-bottom-right" aria-hidden="true">+</div>
+              {/* Outer Double-Bezel Gallery Mat */}
+              <div className="about-editorial-bezel">
+                {/* Inner Clipped Portrait Container */}
+                <div className="about-editorial-canvas">
+                  <img
+                    src={aboutProfileImg}
+                    alt="Rashminda Aluvihare - Aspiring Business Analyst & IT Project Manager"
+                    className="about-editorial-img"
+                    loading="eager"
+                  />
 
-              {/* Bold Arch / Circular Gradient Backdrop behind portrait */}
-              <div className="about-arch-backdrop" />
-              <div className="about-arch-ring" />
+                  {/* Subtle Cinema Bottom Vignette for Caption Legibility */}
+                  <div className="about-editorial-vignette" aria-hidden="true" />
 
-              {/* Portrait Frame & Image */}
-              <div className="about-portrait-frame">
-                <img
-                  src={aboutProfileImg}
-                  alt="Rashminda Aluvihare - Aspiring Business Analyst & IT Project Manager"
-                  className="about-portrait-img"
-                  loading="eager"
-                />
-              </div>
-
-              {/* Bottom Overlapping Curved Podium Card */}
-              <div className="about-podium-card">
-                <h3 className="about-podium-name">Rashminda Aluvihare</h3>
+                  {/* Integrated Frosted Monochrome Name Plate */}
+                  <div className="about-editorial-caption">
+                    <h3 className="about-editorial-name">Rashminda Aluvihare</h3>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -129,321 +122,366 @@ export default function About() {
       <style>{`
         .about-custom-section {
           background-color: transparent;
+          min-height: 100vh;
+          min-height: 100dvh;
+          display: flex;
+          align-items: center;
+          padding: clamp(78px, 9.5vh, 96px) 0 clamp(28px, 4.5vh, 48px);
         }
 
         .about-custom-grid {
           display: grid;
-          grid-template-columns: 0.95fr 1.05fr;
-          gap: 50px;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(36px, 4.5vw, 64px);
           align-items: center;
         }
 
-        /* ── Left Side Portrait Stage ── */
+        /* ── Left Side Architectural Editorial Portrait ── */
         .about-visual-column {
           display: flex;
-          justifyContent: center;
+          justify-content: center;
           align-items: center;
           position: relative;
+          width: 100%;
         }
 
-        .about-portrait-stage {
+        .about-editorial-stage {
           position: relative;
           width: 100%;
-          max-width: 440px;
-          height: 520px;
-          display: flex;
-          align-items: flex-end;
-          justify-content: center;
+          max-width: min(465px, 65vh);
+          padding: 12px;
+          margin: 0 auto;
         }
 
-        /* Geometric Accents */
-        .about-geom-dots {
+        .about-editorial-glow {
           position: absolute;
-          top: 15px;
-          left: 5px;
-          display: grid;
-          grid-template-columns: repeat(4, 8px);
-          gap: 12px;
-          opacity: 0.45;
-          z-index: 1;
-        }
-
-        .geom-dot {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #14B8A6;
-        }
-
-        .about-geom-striped-circle {
-          position: absolute;
-          top: 25px;
-          right: 15px;
-          width: 80px;
-          height: 80px;
-          border-radius: 50%;
-          background: repeating-linear-gradient(
-            -45deg,
-            rgba(20, 184, 166, 0.45),
-            rgba(20, 184, 166, 0.45) 2px,
-            transparent 2px,
-            transparent 9px
-          );
-          z-index: 1;
-        }
-
-        .about-geom-cross {
-          position: absolute;
-          font-family: var(--font-display);
-          font-weight: 900;
-          color: #2DD4BF;
-          font-size: 1.35rem;
-          line-height: 1;
-          opacity: 0.65;
-          z-index: 2;
+          inset: 18px;
+          border-radius: 32px;
+          background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.14), rgba(161, 161, 170, 0.04) 58%, transparent 78%);
+          filter: blur(28px);
           pointer-events: none;
+          z-index: 0;
         }
 
-        .cross-top-right {
-          top: 120px;
-          right: -10px;
-          transform: rotate(15deg);
+        [data-theme="light"] .about-editorial-glow {
+          background: radial-gradient(circle at 50% 48%, rgba(24, 24, 27, 0.14), rgba(113, 113, 122, 0.05) 58%, transparent 78%);
         }
 
-        .cross-bottom-left {
-          bottom: 120px;
-          left: 5px;
-          font-size: 1.5rem;
-          transform: rotate(-10deg);
-        }
-
-        .cross-bottom-right {
-          bottom: 75px;
-          right: 25px;
-          font-size: 1.4rem;
-        }
-
-        /* Arch / Circular Backdrop */
-        .about-arch-backdrop {
+        /* Minimal 1px Corner Calibration Brackets */
+        .about-corner {
           position: absolute;
-          top: 30px;
-          left: 30px;
-          right: 30px;
-          bottom: 50px;
-          border-radius: 200px 200px 100px 100px;
-          background: linear-gradient(145deg, #14B8A6 0%, #0F766E 60%, #111C22 100%);
-          box-shadow: 0 20px 45px rgba(20, 184, 166, 0.22);
-          z-index: 1;
+          width: 24px;
+          height: 24px;
+          pointer-events: none;
+          z-index: 3;
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
         }
 
-        .about-arch-ring {
-          position: absolute;
-          top: 12px;
-          left: 12px;
-          right: 12px;
-          bottom: 32px;
-          border-radius: 210px 210px 110px 110px;
-          border: 2px dashed rgba(45, 212, 191, 0.35);
-          z-index: 1;
+        .about-corner--tl {
+          top: 0;
+          left: 0;
+          border-top: 1.5px solid rgba(250, 250, 250, 0.32);
+          border-left: 1.5px solid rgba(250, 250, 250, 0.32);
+          border-top-left-radius: 8px;
         }
 
-        /* Portrait Frame & Photo */
-        .about-portrait-frame {
+        .about-corner--br {
+          bottom: 0;
+          right: 0;
+          border-bottom: 1.5px solid rgba(250, 250, 250, 0.32);
+          border-right: 1.5px solid rgba(250, 250, 250, 0.32);
+          border-bottom-right-radius: 8px;
+        }
+
+        [data-theme="light"] .about-corner--tl,
+        [data-theme="light"] .about-corner--br {
+          border-color: rgba(9, 9, 11, 0.24);
+        }
+
+        .about-editorial-stage:hover .about-corner--tl {
+          transform: translate(-3px, -3px);
+        }
+
+        .about-editorial-stage:hover .about-corner--br {
+          transform: translate(3px, 3px);
+        }
+
+        /* Outer Frosted Double-Bezel Frame */
+        .about-editorial-bezel {
           position: relative;
           z-index: 2;
-          width: 86%;
-          height: 90%;
-          border-radius: 180px 180px 30px 30px;
-          overflow: hidden;
-          display: flex;
-          align-items: flex-end;
-          justify-content: center;
+          padding: 10px;
+          border-radius: 28px;
+          background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
+          border: 1px solid rgba(255, 255, 255, 0.13);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow:
+            0 24px 56px rgba(0, 0, 0, 0.52),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.45s ease;
         }
 
-        .about-portrait-img {
+        .about-editorial-stage:hover .about-editorial-bezel {
+          transform: translateY(-4px);
+          border-color: rgba(255, 255, 255, 0.24);
+          box-shadow:
+            0 30px 68px rgba(0, 0, 0, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="light"] .about-editorial-bezel {
+          background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 244, 245, 0.86) 100%);
+          border-color: rgba(9, 9, 11, 0.11);
+          box-shadow:
+            0 22px 50px rgba(9, 9, 11, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        [data-theme="light"] .about-editorial-stage:hover .about-editorial-bezel {
+          border-color: rgba(9, 9, 11, 0.22);
+          box-shadow:
+            0 28px 60px rgba(9, 9, 11, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Inner Clipped Portrait Frame */
+        .about-editorial-canvas {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 4 / 4.7;
+          border-radius: 20px;
+          overflow: hidden;
+          background: #18181B;
+        }
+
+        .about-editorial-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center 20%;
+          object-position: center 16%;
           display: block;
-          filter: contrast(1.02) brightness(1.01);
+          filter: contrast(1.04) saturate(0.96);
+          transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Bottom Curved Podium Card */
-        .about-podium-card {
+        .about-editorial-stage:hover .about-editorial-img {
+          transform: scale(1.03);
+        }
+
+        .about-editorial-vignette {
           position: absolute;
-          bottom: 0px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 92%;
-          background: #111C22;
-          border: 1px solid #1E3A3A;
-          border-radius: 24px;
-          padding: 16px 20px;
-          text-align: center;
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-          z-index: 5;
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(9, 9, 11, 0.82) 0%,
+            rgba(9, 9, 11, 0.28) 30%,
+            rgba(9, 9, 11, 0) 56%
+          );
+          pointer-events: none;
+          z-index: 2;
         }
 
-        .about-podium-name {
+        /* Integrated Frosted Glass Name Plate */
+        .about-editorial-caption {
+          position: absolute;
+          left: 14px;
+          right: 14px;
+          bottom: 14px;
+          z-index: 3;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 13px 18px;
+          border-radius: 15px;
+          background: rgba(12, 12, 15, 0.64);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+          text-align: center;
+        }
+
+        [data-theme="light"] .about-editorial-caption {
+          background: rgba(255, 255, 255, 0.88);
+          border-color: rgba(255, 255, 255, 0.72);
+          box-shadow: 0 10px 26px rgba(9, 9, 11, 0.16);
+        }
+
+        .about-editorial-name {
           font-family: var(--font-display);
-          font-size: 1.35rem;
-          font-weight: 900;
-          color: #F8FAFC;
+          font-size: 1.14rem;
+          font-weight: 800;
+          color: #FAFAFA;
           letter-spacing: -0.025em;
+          line-height: 1.2;
           margin: 0;
         }
 
-        .about-podium-role {
-          font-family: var(--font-body);
-          font-size: 0.84rem;
-          font-style: italic;
-          color: #94A3B8;
-          font-weight: 600;
-          margin: 3px 0 0 0;
+        [data-theme="light"] .about-editorial-name {
+          color: #09090B;
         }
 
-        /* ── Right Side Content Column ── */
+        /* ── Right Side Content Column (balanced to fit cleanly in 1 viewport) ── */
         .about-content-column {
           display: flex;
           flex-direction: column;
-          gap: 26px;
+          gap: clamp(14px, 2vh, 20px);
+          max-width: 560px;
         }
 
         .about-title-wrap {
-          margin-bottom: 2px;
+          margin-bottom: 0;
         }
 
         .about-main-title {
-          font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+          font-size: clamp(2rem, 3.4vw, 2.85rem);
           font-weight: 900;
-          color: #F8FAFC;
+          color: #F4F4F5;
           letter-spacing: -0.035em;
-          line-height: 1.12;
+          line-height: 1.1;
           margin: 0;
         }
 
         [data-theme="light"] .about-main-title {
-          color: #0F172A !important;
+          color: #09090B !important;
         }
 
         .about-content-block {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 6px;
         }
 
         .about-block-heading {
-          font-size: 1.22rem;
+          font-size: clamp(1.02rem, 1.3vw, 1.14rem);
           font-weight: 800;
-          color: #F8FAFC;
+          color: #F4F4F5;
           letter-spacing: -0.02em;
           margin: 0;
         }
 
         [data-theme="light"] .about-block-heading {
-          color: #0F172A !important;
+          color: #09090B !important;
         }
 
         .about-profile-text {
-          font-size: 0.98rem;
-          color: #94A3B8;
-          line-height: 1.72;
+          font-size: clamp(0.88rem, 1.02vw, 0.94rem);
+          color: #A1A1AA;
+          line-height: 1.58;
           margin: 0;
         }
 
         [data-theme="light"] .about-profile-text {
-          color: #475569 !important;
+          color: #3F3F46 !important;
         }
 
         /* Timeline / Connected Nodes */
         .about-timeline-list {
           display: flex;
           flex-direction: column;
-          margin-top: 4px;
+          margin-top: 2px;
         }
 
         .about-timeline-item {
           display: flex;
           align-items: stretch;
-          gap: 14px;
+          gap: 13px;
         }
 
         .about-timeline-marker {
           display: flex;
           flex-direction: column;
           align-items: center;
-          width: 16px;
+          width: 14px;
           flex-shrink: 0;
         }
 
         .timeline-node {
-          width: 12px;
-          height: 12px;
+          width: 10px;
+          height: 10px;
           border-radius: 50%;
           margin-top: 5px;
           flex-shrink: 0;
         }
 
         .node-blue {
-          background: #14B8A6;
-          box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+          background: #18181B;
+          box-shadow: 0 0 0 3.5px rgba(24, 24, 27, 0.2);
         }
 
         .node-indigo {
-          background: #0F766E;
-          box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.2);
+          background: #27272A;
+          box-shadow: 0 0 0 3.5px rgba(39, 39, 42, 0.2);
         }
 
         .timeline-connector {
           width: 2px;
-          background: #1E3A3A;
+          background: #27272A;
           flex-grow: 1;
-          margin: 4px 0;
+          margin: 3px 0;
         }
 
         .about-timeline-content {
-          padding-bottom: 12px;
+          padding-bottom: clamp(7px, 1vh, 10px);
+        }
+
+        .about-timeline-item:last-child .about-timeline-content {
+          padding-bottom: 0;
         }
 
         .about-timeline-content p {
-          font-size: 0.94rem;
-          color: #E2E8F0;
-          line-height: 1.6;
+          font-size: clamp(0.85rem, 0.98vw, 0.91rem);
+          color: #E4E4E7;
+          line-height: 1.5;
           margin: 0;
           font-weight: 500;
         }
 
         [data-theme="light"] .about-timeline-content p {
-          color: #334155;
+          color: #27272A;
         }
 
         /* Responsive */
         @media (max-width: 960px) {
+          .about-custom-section {
+            min-height: auto;
+            display: block;
+            padding: 56px 0 72px;
+          }
           .about-custom-grid {
             grid-template-columns: 1fr;
-            gap: 46px;
+            gap: 40px;
           }
-          .about-portrait-stage {
-            max-width: 380px;
-            height: 460px;
+          .about-editorial-stage {
+            max-width: 360px;
+          }
+          .about-content-column {
+            max-width: none;
           }
         }
 
         @media (max-width: 600px) {
-          .about-portrait-stage {
+          .about-editorial-stage {
             max-width: 320px;
-            height: 410px;
+            padding: 10px;
           }
-          .about-podium-name {
-            font-size: 1.18rem;
+          .about-editorial-bezel {
+            padding: 8px;
+            border-radius: 24px;
           }
-          .about-podium-role {
-            font-size: 0.78rem;
+          .about-editorial-canvas {
+            border-radius: 17px;
           }
-          .about-geom-striped-circle {
-            width: 60px;
-            height: 60px;
+          .about-editorial-caption {
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            padding: 11px 13px;
+            border-radius: 13px;
+          }
+          .about-editorial-name {
+            font-size: 1.02rem;
           }
         }
       `}</style>

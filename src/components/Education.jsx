@@ -20,7 +20,7 @@ export default function Education() {
       location: 'Colombo, Sri Lanka',
       duration: '2025 - Present',
       status: 'Ongoing Studies',
-      qualificationLevel: 'Passed: IT, Digital Banking  and Settlements',
+      qualificationLevel: 'Passed: IT, Digital Banking and Settlements',
       logo: ibslLogo,
     },
     {
@@ -40,151 +40,83 @@ export default function Education() {
       <div className="container">
         {/* Section Header */}
         <div style={{ marginBottom: '44px' }}>
-          <h2 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.2rem)', fontWeight: 900, color: 'var(--color-text-primary)', letterSpacing: '-0.03em', lineHeight: 1.15, margin: 0 }}>
+          <h2
+            style={{
+              fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
+              fontWeight: 900,
+              color: 'var(--color-text-primary)',
+              letterSpacing: '-0.03em',
+              lineHeight: 1.15,
+              margin: 0,
+            }}
+          >
             Education &amp; Qualifications
           </h2>
         </div>
 
-        {/* Education Cards */}
-        <div style={{ maxWidth: '960px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        {/* Single-Row 3-Column Education Cards Grid */}
+        <div className="education-cards-row">
           {educations.map((edu, idx) => (
-            <div
-              key={idx}
-              className="card-flat"
-              style={{
-                padding: '30px 34px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '20px',
-                borderRadius: '20px',
-              }}
-            >
-              {/* Header Row */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-start',
-                  gap: '16px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flex: '1 1 500px', minWidth: 0 }}>
-                  <div
-                    className="education-logo-box"
-                    style={{
-                      background: '#FFFFFF',
-                      border: '1px solid var(--color-border)',
-                      borderRadius: '14px',
-                      padding: '5px',
-                      width: '56px',
-                      height: '56px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      overflow: 'hidden',
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
-                    }}
-                  >
-                    {edu.logo ? (
-                      <img
-                        src={edu.logo}
-                        alt={edu.institution}
-                        loading="lazy"
-                        decoding="async"
-                        width="50"
-                        height="50"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'contain',
-                          borderRadius: '8px',
-                        }}
-                      />
-                    ) : (
-                      <GraduationCap size={28} color="#14B8A6" />
-                    )}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <h3 style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', fontWeight: 800, color: 'var(--color-text-primary)', letterSpacing: '-0.02em', margin: 0, lineHeight: 1.25 }}>
-                      {edu.degree}
-                    </h3>
-                    <h4 style={{ fontSize: '0.98rem', color: 'var(--color-text-secondary)', fontWeight: 600, marginTop: '4px', margin: 0 }}>
-                      {edu.institution}
-                    </h4>
-                  </div>
+            <div key={idx} className="card-flat education-card-item">
+              {/* Top Row: Institution Logo + Optional Status Pill */}
+              <div className="education-card-top">
+                <div className="education-logo-box education-card-logo">
+                  {edu.logo ? (
+                    <img
+                      src={edu.logo}
+                      alt={edu.institution}
+                      loading="lazy"
+                      decoding="async"
+                      width="46"
+                      height="46"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        borderRadius: '8px',
+                      }}
+                    />
+                  ) : (
+                    <GraduationCap size={26} color="#18181B" />
+                  )}
                 </div>
 
                 {edu.status && (
-                  <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0, alignSelf: 'flex-start' }}>
-                    <span
-                      style={{
-                        fontSize: '0.78rem',
-                        fontWeight: 700,
-                        color: 'var(--color-accent)',
-                        background: 'var(--color-accent-subtle)',
-                        border: '1px solid var(--color-border)',
-                        padding: '5px 14px',
-                        borderRadius: '999px',
-                        fontFamily: 'var(--font-display)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {edu.status}
-                    </span>
-                  </div>
+                  <span className="education-status-pill">{edu.status}</span>
                 )}
               </div>
 
-              {/* Meta information row (Duration, Location, Qualification Level in 2-tier layout) */}
-              <div
-                className="education-meta-row"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  padding: '12px 18px',
-                  background: 'var(--color-bg-alt)',
-                  borderRadius: '10px',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '20px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem', color: 'var(--color-text-secondary)' }}>
-                    <Calendar size={15} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
+              {/* Title & Institution */}
+              <div className="education-card-heading">
+                <h3 className="education-card-degree">{edu.degree}</h3>
+                <h4 className="education-card-institution">{edu.institution}</h4>
+              </div>
+
+              {/* Bottom Meta Information Box (pinned cleanly to bottom for uniform height) */}
+              <div className="education-meta-row education-card-meta">
+                <div className="education-meta-top">
+                  <div className="education-meta-item">
+                    <Calendar size={14} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
                     <span>{edu.duration}</span>
                   </div>
                   {edu.location && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem', color: 'var(--color-text-secondary)' }}>
-                      <Globe size={15} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
+                    <div className="education-meta-item">
+                      <Globe size={14} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
                       <span>{edu.location}</span>
                     </div>
                   )}
-                  {edu.result && (
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        color: 'var(--color-accent)',
-                        background: 'var(--color-accent-subtle)',
-                        border: '1px solid var(--color-border)',
-                        padding: '3px 10px',
-                        borderRadius: '6px',
-                        fontFamily: 'var(--font-display)',
-                      }}
-                    >
-                      <Award size={14} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-                      <span>Results: {edu.result}</span>
-                    </div>
-                  )}
                 </div>
+
+                {edu.result && (
+                  <div className="education-result-badge">
+                    <Award size={13} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
+                    <span>Results: {edu.result}</span>
+                  </div>
+                )}
+
                 {edu.qualificationLevel && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem', color: 'var(--color-text-primary)', fontWeight: 600 }}>
-                    <Layers size={15} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
+                  <div className="education-qual-line">
+                    <Layers size={14} style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: '2px' }} />
                     <span>{edu.qualificationLevel}</span>
                   </div>
                 )}
@@ -193,6 +125,148 @@ export default function Education() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        .education-cards-row {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 22px;
+          align-items: stretch;
+        }
+
+        .education-card-item {
+          padding: 26px 26px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          border-radius: 20px;
+          height: 100%;
+        }
+
+        .education-card-top {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .education-card-logo {
+          background: #FFFFFF;
+          border: 1px solid var(--color-border);
+          border-radius: 14px;
+          padding: 5px;
+          width: 52px;
+          height: 52px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          overflow: hidden;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .education-status-pill {
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: var(--color-accent);
+          background: var(--color-accent-subtle);
+          border: 1px solid var(--color-border);
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-family: var(--font-display);
+          white-space: nowrap;
+        }
+
+        .education-card-heading {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .education-card-degree {
+          font-size: clamp(1.06rem, 1.35vw, 1.2rem);
+          font-weight: 800;
+          color: var(--color-text-primary);
+          letter-spacing: -0.02em;
+          margin: 0;
+          line-height: 1.3;
+        }
+
+        .education-card-institution {
+          font-size: 0.9rem;
+          color: var(--color-text-secondary);
+          font-weight: 600;
+          margin: 0;
+          line-height: 1.45;
+        }
+
+        .education-card-meta {
+          margin-top: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+          padding: 13px 15px;
+          background: var(--color-bg-alt);
+          border-radius: 12px;
+          border: 1px solid var(--color-border);
+        }
+
+        .education-meta-top {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px 14px;
+        }
+
+        .education-meta-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.82rem;
+          color: var(--color-text-secondary);
+        }
+
+        .education-result-badge {
+          display: inline-flex;
+          align-items: center;
+          align-self: flex-start;
+          gap: 6px;
+          font-size: 0.78rem;
+          font-weight: 700;
+          color: var(--color-accent);
+          background: var(--color-accent-subtle);
+          border: 1px solid var(--color-border);
+          padding: 3px 10px;
+          border-radius: 6px;
+          font-family: var(--font-display);
+        }
+
+        .education-qual-line {
+          display: flex;
+          align-items: flex-start;
+          gap: 7px;
+          font-size: 0.83rem;
+          color: var(--color-text-primary);
+          font-weight: 600;
+          line-height: 1.45;
+        }
+
+        @media (max-width: 1024px) {
+          .education-cards-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 680px) {
+          .education-cards-row {
+            grid-template-columns: 1fr;
+            gap: 18px;
+          }
+          .education-card-item {
+            padding: 22px 20px;
+          }
+        }
+      `}</style>
     </section>
   );
 }

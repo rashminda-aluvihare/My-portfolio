@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Fullscreen Monochrome Blockchain Preloader — Self-Contained Stylesheet
+   ========================================================================== */
+
+.cinematic-preloader {
+  --pl-pad: clamp(1.25rem, 4.5vw, 4rem);
+  --pl-bottom: max(var(--pl-pad), env(safe-area-inset-bottom));
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999999;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: #09090b;
+  background-image:
+    radial-gradient(ellipse 68% 60% at 14% 12%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(ellipse 70% 64% at 86% 88%, rgba(212, 212, 216, 0.11) 0%, rgba(212, 212, 216, 0) 66%),
+    radial-gradient(ellipse 85% 85% at 50% 50%, #141418 0%, #070709 100%);
+  will-change: transform;
+}
+
+/* Architectural 30px Monochrome Micro-Dot Grid */
+.cinematic-preloader__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(244, 244, 245, 0.11) 1.2px, transparent 1.2px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3 Large Softly Blurred Floating Monochrome Glow Orbs */
+.cinematic-preloader__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  will-change: transform;
+  z-index: 1;
+}
+
+.cinematic-preloader__orb--1 {
+  width: clamp(24rem, 42vw, 44rem);
+  height: clamp(24rem, 42vw, 44rem);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 0%, rgba(212, 212, 216, 0.04) 55%, transparent 72%);
+}
+
+.cinematic-preloader__orb--2 {
+  width: clamp(26rem, 46vw, 48rem);
+  height: clamp(26rem, 46vw, 48rem);
+  bottom: -16%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(228, 228, 231, 0.14) 0%, rgba(161, 161, 170, 0.05) 55%, transparent 72%);
+}
+
+.cinematic-preloader__orb--3 {
+  width: clamp(20rem, 34vw, 36rem);
+  height: clamp(20rem, 34vw, 36rem);
+  top: 32%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(161, 161, 170, 0.11) 0%, rgba(82, 82, 91, 0.04) 55%, transparent 72%);
+}
+
+/* Live Animated Black-and-White Blockchain Canvas */
+.cinematic-preloader__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle 4% SVG Film-Grain Overlay */
+.cinematic-preloader__grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Shared Display Letter Typography (refined balanced scale for RASHMINDA) */
+.cinematic-preloader__ghost,
+.cinematic-preloader__letter {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(2rem, 7.6vw, 6.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #fafafa !important;
+}
+
+/* Hidden Ghost Flex Row Anchored Bottom-Left for Exact Final Slot Measurement */
+.cinematic-preloader__ghost {
+  position: absolute;
+  left: var(--pl-pad);
+  bottom: var(--pl-bottom);
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.02em;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cinematic-preloader__ghost-char {
+  display: inline-block;
+}
+
+/* Active Kinetic Display Letters */
+.cinematic-preloader__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cinematic-preloader__letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}

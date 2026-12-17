@@ -11,7 +11,7 @@ import fundManagementImg from '../assets/fund_management.png';
 import agronexaImg from '../assets/agronexa.png';
 import fixedDepositImg from '../assets/fixed_deposit.png';
 import loanSavingsImg from '../assets/loan_savings.png';
-import portfolioProjectImg from '../assets/portfolioproject.png';
+import portfolioProjectImg from '../assets/portfolioproject.jpg';
 import vaduMaduwaImg from '../assets/vadumaduwa.png';
 
 export default function Projects() {
@@ -424,12 +424,12 @@ export default function Projects() {
         /* ── PROJECT CARD BASE ── */
         .project-card-item {
           background: #FFFFFF;
-          border: 1px solid rgba(226, 232, 240, 0.9);
+          border: 1px solid rgba(228, 228, 231, 0.9);
           border-radius: 20px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+          box-shadow: 0 4px 18px rgba(9, 9, 11, 0.04);
           transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
           position: relative;
         }
@@ -447,8 +447,8 @@ export default function Projects() {
 
         .project-card-item:hover {
           transform: translateY(-6px);
-          border-color: rgba(20, 184, 166, 0.35);
-          box-shadow: 0 16px 36px rgba(20, 184, 166, 0.14);
+          border-color: rgba(24, 24, 27, 0.35);
+          box-shadow: 0 16px 36px rgba(24, 24, 27, 0.14);
         }
 
         /* ── CARD IMAGE BANNER (GUARANTEED VISIBLE) ── */
@@ -457,8 +457,8 @@ export default function Projects() {
           height: 185px;
           width: 100%;
           overflow: hidden;
-          background: #F1F5F9;
-          border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+          background: #F4F4F5;
+          border-bottom: 1px solid rgba(228, 228, 231, 0.85);
           display: block;
         }
 
@@ -479,9 +479,9 @@ export default function Projects() {
           position: absolute;
           top: 10px;
           right: 10px;
-          background: rgba(15, 23, 42, 0.88);
+          background: rgba(9, 9, 11, 0.88);
           backdrop-filter: blur(8px);
-          color: #2DD4BF;
+          color: #D4D4D8;
           font-size: 0.72rem;
           font-weight: 800;
           padding: 3px 9px;
@@ -508,8 +508,8 @@ export default function Projects() {
           font-size: 0.68rem;
           font-weight: 800;
           color: #0d9488;
-          background: rgba(20, 184, 166, 0.1);
-          border: 1px solid rgba(20, 184, 166, 0.25);
+          background: rgba(24, 24, 27, 0.1);
+          border: 1px solid rgba(24, 24, 27, 0.25);
           padding: 2.5px 8.5px;
           border-radius: 999px;
           letter-spacing: 0.05em;
@@ -521,7 +521,7 @@ export default function Projects() {
         .project-card-title {
           font-size: 1.08rem;
           font-weight: 800;
-          color: #0F172A;
+          color: #09090B;
           letter-spacing: -0.02em;
           line-height: 1.32;
           margin: 0;
@@ -532,7 +532,7 @@ export default function Projects() {
         }
 
         .project-card-desc {
-          color: #475569;
+          color: #3F3F46;
           font-size: 0.84rem;
           line-height: 1.5;
           margin: 0;
@@ -553,9 +553,9 @@ export default function Projects() {
         .project-card-tag-pill {
           font-size: 0.68rem;
           font-weight: 600;
-          color: #334155;
-          background: #F1F5F9;
-          border: 1px solid rgba(226, 232, 240, 0.85);
+          color: #27272A;
+          background: #F4F4F5;
+          border: 1px solid rgba(228, 228, 231, 0.85);
           padding: 3px 8px;
           border-radius: 6px;
           font-family: var(--font-display);
@@ -564,8 +564,8 @@ export default function Projects() {
         /* ── CARD FOOTER ── */
         .project-card-footer {
           padding: 12px 18px;
-          background: #F8FAFC;
-          border-top: 1px solid rgba(226, 232, 240, 0.85);
+          background: #F4F4F5;
+          border-top: 1px solid rgba(228, 228, 231, 0.85);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -581,7 +581,7 @@ export default function Projects() {
           bottom: 0 !important;
           width: 100vw !important;
           height: 100vh !important;
-          background: rgba(15, 23, 42, 0.72) !important;
+          background: rgba(9, 9, 11, 0.72) !important;
           backdrop-filter: blur(12px) !important;
           -webkit-backdrop-filter: blur(12px) !important;
           z-index: 9999999 !important;
@@ -593,8 +593,8 @@ export default function Projects() {
         }
 
         .all-projects-modal-container {
-          background: #F8FAFC !important;
-          border: 1px solid rgba(226, 232, 240, 0.9) !important;
+          background: #F4F4F5 !important;
+          border: 1px solid rgba(228, 228, 231, 0.9) !important;
           border-radius: 24px !important;
           max-width: 1200px !important;
           width: 100% !important;
@@ -602,7 +602,7 @@ export default function Projects() {
           display: flex !important;
           flex-direction: column !important;
           overflow: hidden !important;
-          box-shadow: 0 30px 80px rgba(15, 23, 42, 0.25) !important;
+          box-shadow: 0 30px 80px rgba(9, 9, 11, 0.25) !important;
           animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
@@ -612,26 +612,26 @@ export default function Projects() {
           justify-content: space-between !important;
           padding: 20px 28px !important;
           background: #FFFFFF !important;
-          border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
+          border-bottom: 1px solid rgba(228, 228, 231, 0.85) !important;
           flex-shrink: 0 !important;
         }
 
         .all-projects-modal-close-btn {
-          background: #F1F5F9 !important;
-          border: 1px solid rgba(226, 232, 240, 0.8) !important;
+          background: #F4F4F5 !important;
+          border: 1px solid rgba(228, 228, 231, 0.8) !important;
           border-radius: 50% !important;
           width: 38px !important;
           height: 38px !important;
           display: flex !important;
           align-items: center !important;
           justify-content: center !important;
-          color: #0F172A !important;
+          color: #09090B !important;
           cursor: pointer !important;
           transition: all 0.2s ease !important;
         }
 
         .all-projects-modal-close-btn:hover {
-          background: #0F172A !important;
+          background: #09090B !important;
           color: #FFFFFF !important;
           transform: rotate(90deg) !important;
         }
@@ -648,7 +648,7 @@ export default function Projects() {
           gap: 22px !important;
           -webkit-overflow-scrolling: touch !important;
           scrollbar-width: thin !important;
-          scrollbar-color: #14B8A6 #F1F5F9 !important;
+          scrollbar-color: #18181B #F4F4F5 !important;
         }
 
         @media (max-width: 1060px) {

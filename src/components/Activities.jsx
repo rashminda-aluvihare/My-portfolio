@@ -189,7 +189,7 @@ export default function Activities() {
                         >
                           <div
                             style={{
-                              background: '#14B8A6',
+                              background: '#18181B',
                               padding: '8px 16px',
                               borderRadius: '999px',
                               color: '#fff',
@@ -199,7 +199,7 @@ export default function Activities() {
                               fontSize: '0.8rem',
                               fontWeight: 700,
                               fontFamily: 'var(--font-display)',
-                              boxShadow: '0 4px 14px rgba(20, 184, 166, 0.4)',
+                              boxShadow: '0 4px 14px rgba(24, 24, 27, 0.4)',
                             }}
                           >
                             <Maximize2 size={14} /> Zoom Photo
@@ -469,7 +469,7 @@ export default function Activities() {
           >
             <div style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1.1rem', fontFamily: 'var(--font-display)' }}>
               {activeGallery.title}{' '}
-              <span style={{ color: '#2DD4BF', fontSize: '0.9rem', fontWeight: 700 }}>
+              <span style={{ color: '#D4D4D8', fontSize: '0.9rem', fontWeight: 700 }}>
                 ({activeGallery.currentIndex + 1}/{activeGallery.images.length})
               </span>
             </div>
@@ -619,31 +619,31 @@ export default function Activities() {
           font-size: 0.86rem;
           font-weight: 700;
           font-family: var(--font-display);
-          color: #14B8A6;
-          background: rgba(20, 184, 166, 0.08);
-          border: 1px solid rgba(20, 184, 166, 0.22);
+          color: #18181B;
+          background: rgba(24, 24, 27, 0.08);
+          border: 1px solid rgba(24, 24, 27, 0.22);
           cursor: pointer;
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
           margin-top: 4px;
         }
 
         .activity-details-toggle-btn:hover {
-          background: rgba(20, 184, 166, 0.16);
-          border-color: #14B8A6;
+          background: rgba(24, 24, 27, 0.16);
+          border-color: #18181B;
           transform: translateY(-1px);
-          box-shadow: 0 4px 14px rgba(20, 184, 166, 0.16);
+          box-shadow: 0 4px 14px rgba(24, 24, 27, 0.16);
         }
 
         [data-theme="dark"] .activity-details-toggle-btn {
-          color: #2DD4BF;
-          background: rgba(20, 184, 166, 0.14);
-          border-color: #1E3A3A;
+          color: #D4D4D8;
+          background: rgba(24, 24, 27, 0.14);
+          border-color: #27272A;
         }
 
         [data-theme="dark"] .activity-details-toggle-btn:hover {
-          background: rgba(20, 184, 166, 0.25);
-          border-color: #2DD4BF;
-          box-shadow: 0 4px 16px rgba(20, 184, 166, 0.25);
+          background: rgba(24, 24, 27, 0.25);
+          border-color: #D4D4D8;
+          box-shadow: 0 4px 16px rgba(24, 24, 27, 0.25);
         }
 
         /* Expanded Details Section */
@@ -679,15 +679,15 @@ export default function Activities() {
         }
 
         .outcome-box {
-          background: rgba(20, 184, 166, 0.08);
-          border: 1px solid rgba(20, 184, 166, 0.2);
-          border-left: 3.5px solid #14B8A6;
+          background: rgba(24, 24, 27, 0.08);
+          border: 1px solid rgba(24, 24, 27, 0.2);
+          border-left: 3.5px solid #18181B;
         }
 
         [data-theme="dark"] .outcome-box {
-          background: rgba(20, 184, 166, 0.12);
-          border-color: #1E3A3A;
-          border-left-color: #14B8A6;
+          background: rgba(24, 24, 27, 0.12);
+          border-color: #27272A;
+          border-left-color: #18181B;
         }
 
         .activity-box-label {
@@ -702,20 +702,20 @@ export default function Activities() {
         }
 
         .outcome-label {
-          color: #0F766E;
+          color: #27272A;
         }
 
         [data-theme="dark"] .outcome-label {
-          color: #2DD4BF;
+          color: #D4D4D8;
         }
 
         .activity-role-pill {
           display: inline-block;
           font-size: 0.74rem;
           font-weight: 700;
-          color: #14B8A6;
-          background: rgba(20, 184, 166, 0.1);
-          border: 1px solid rgba(20, 184, 166, 0.22);
+          color: #18181B;
+          background: rgba(24, 24, 27, 0.1);
+          border: 1px solid rgba(24, 24, 27, 0.22);
           padding: 2px 8px;
           border-radius: 6px;
           margin-bottom: 6px;
@@ -723,9 +723,9 @@ export default function Activities() {
         }
 
         [data-theme="dark"] .activity-role-pill {
-          color: #2DD4BF;
-          background: rgba(20, 184, 166, 0.18);
-          border-color: #1E3A3A;
+          color: #D4D4D8;
+          background: rgba(24, 24, 27, 0.18);
+          border-color: #27272A;
         }
 
         .activity-box-text {

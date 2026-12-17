@@ -225,17 +225,17 @@ export default function Contact() {
               >
                 <div
                   style={{
-                    background: 'rgba(20, 184, 166, 0.12)',
+                    background: 'rgba(24, 24, 27, 0.12)',
                     padding: '18px',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: '1.5px solid rgba(20, 184, 166, 0.25)',
-                    boxShadow: '0 8px 24px rgba(20, 184, 166, 0.2)',
+                    border: '1.5px solid rgba(24, 24, 27, 0.25)',
+                    boxShadow: '0 8px 24px rgba(24, 24, 27, 0.2)',
                   }}
                 >
-                  <CheckCircle2 size={46} style={{ color: '#14B8A6' }} />
+                  <CheckCircle2 size={46} style={{ color: '#18181B' }} />
                 </div>
                 <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-text-primary)', margin: 0 }}>Message Sent Successfully!</h3>
                 <p style={{ color: 'var(--color-text-secondary)', maxWidth: '420px', fontSize: '0.96rem', lineHeight: 1.6 }}>
@@ -384,16 +384,16 @@ export default function Contact() {
         }
 
         .contact-ambient-glow-1 {
-          background: radial-gradient(circle, rgba(219, 234, 254, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+          background: radial-gradient(circle, rgba(228, 228, 231, 0.42) 0%, rgba(250, 250, 250, 0) 70%);
         }
         [data-theme="dark"] .contact-ambient-glow-1 {
-          background: radial-gradient(circle, rgba(20, 184, 166, 0.16) 0%, rgba(11, 20, 25, 0) 70%);
+          background: radial-gradient(circle, rgba(24, 24, 27, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
         }
         .contact-ambient-glow-2 {
-          background: radial-gradient(circle, rgba(237, 233, 254, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+          background: radial-gradient(circle, rgba(24, 24, 27, 0.14) 0%, rgba(250, 250, 250, 0) 70%);
         }
         [data-theme="dark"] .contact-ambient-glow-2 {
-          background: radial-gradient(circle, rgba(15, 118, 110, 0.16) 0%, rgba(11, 20, 25, 0) 70%);
+          background: radial-gradient(circle, rgba(39, 39, 42, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
         }
 
         .contact-main-grid {
@@ -405,20 +405,20 @@ export default function Contact() {
 
         .contact-card-white {
           background: #FFFFFF;
-          border: 1px solid rgba(226, 232, 240, 0.95);
+          border: 1px solid rgba(228, 228, 231, 0.95);
           border-radius: 20px;
           padding: 38px;
-          box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+          box-shadow: 0 8px 30px rgba(9, 9, 11, 0.04), 0 1px 3px rgba(9, 9, 11, 0.02);
         }
 
         [data-theme="dark"] .contact-card-white {
-          background: #111C22;
-          border-color: #1E3A3A;
+          background: #141417;
+          border-color: #27272A;
           box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
         }
 
         [data-theme="dark"] .contact-card-white label {
-          color: #CBD5E1 !important;
+          color: #D4D4D8 !important;
         }
 
         .direct-channels-grid {
@@ -431,9 +431,9 @@ export default function Contact() {
         .contact-input-light {
           width: 100%;
           box-sizing: border-box;
-          background: #F8FAFC;
-          border: 1.5px solid #E2E8F0;
-          color: #0F172A;
+          background: #F4F4F5;
+          border: 1.5px solid #E4E4E7;
+          color: #09090B;
           padding: 13px 16px;
           border-radius: 12px;
           outline: none;
@@ -443,21 +443,21 @@ export default function Contact() {
         }
 
         [data-theme="dark"] .contact-input-light {
-          background: #0B1419;
-          border-color: #1E3A3A;
-          color: #F8FAFC;
+          background: #09090B;
+          border-color: #27272A;
+          color: #F4F4F5;
         }
 
         .contact-input-light:focus {
           background: #FFFFFF;
-          border-color: #14B8A6;
-          box-shadow: 0 0 0 3.5px rgba(20, 184, 166, 0.15);
+          border-color: #18181B;
+          box-shadow: 0 0 0 3.5px rgba(24, 24, 27, 0.15);
         }
 
         [data-theme="dark"] .contact-input-light:focus {
-          background: #111C22;
-          border-color: #14B8A6;
-          box-shadow: 0 0 0 3.5px rgba(20, 184, 166, 0.25);
+          background: #141417;
+          border-color: #18181B;
+          box-shadow: 0 0 0 3.5px rgba(24, 24, 27, 0.25);
         }
 
         .contact-input-error,
@@ -483,7 +483,7 @@ export default function Contact() {
           font-weight: 700;
           font-family: var(--font-display);
           color: #FFFFFF;
-          background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
+          background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
           border: none;
           border-radius: 12px;
           cursor: pointer;
@@ -491,66 +491,66 @@ export default function Contact() {
           align-items: center;
           justify-content: center;
           gap: 10px;
-          box-shadow: 0 8px 24px rgba(20, 184, 166, 0.35);
+          box-shadow: 0 8px 24px rgba(24, 24, 27, 0.35);
           transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           margin-top: 4px;
         }
 
         .contact-submit-btn:hover {
           transform: translateY(-2px);
-          box-shadow: 0 12px 30px rgba(20, 184, 166, 0.48);
+          box-shadow: 0 12px 30px rgba(24, 24, 27, 0.48);
         }
 
         .channel-card-link {
           background: #FFFFFF;
-          border: 1px solid rgba(226, 232, 240, 0.95);
+          border: 1px solid rgba(228, 228, 231, 0.95);
           border-radius: 16px;
           padding: 16px 18px;
           display: flex;
           align-items: center;
           gap: 12px;
           text-decoration: none;
-          color: #0F172A;
-          box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+          color: #09090B;
+          box-shadow: 0 4px 18px rgba(9, 9, 11, 0.03);
           transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           position: relative;
           min-width: 0;
         }
 
         [data-theme="dark"] .channel-card-link {
-          background: #111C22;
-          border-color: #1E3A3A;
-          color: #F8FAFC;
+          background: #141417;
+          border-color: #27272A;
+          color: #F4F4F5;
           box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
         }
 
         [data-theme="dark"] .channel-val {
-          color: #F8FAFC !important;
+          color: #F4F4F5 !important;
         }
 
         [data-theme="dark"] .channel-label {
-          color: #94A3B8 !important;
+          color: #A1A1AA !important;
         }
 
         [data-theme="dark"] .box-blue {
-          background: rgba(20, 184, 166, 0.18) !important;
-          color: #14B8A6 !important;
+          background: rgba(250, 250, 250, 0.1) !important;
+          color: #FAFAFA !important;
         }
 
         [data-theme="dark"] .box-emerald {
-          background: rgba(45, 212, 191, 0.18) !important;
-          color: #2DD4BF !important;
+          background: rgba(250, 250, 250, 0.1) !important;
+          color: #E4E4E7 !important;
         }
 
         .channel-card-link:hover {
           transform: translateY(-3px);
-          border-color: #14B8A6;
-          box-shadow: 0 10px 25px rgba(20, 184, 166, 0.15);
+          border-color: #18181B;
+          box-shadow: 0 10px 25px rgba(24, 24, 27, 0.15);
         }
 
         .channel-card-link:hover .channel-arrow {
           transform: translateX(3px);
-          color: #14B8A6;
+          color: #18181B;
         }
 
         .channel-icon-box {
@@ -563,8 +563,8 @@ export default function Contact() {
           flex-shrink: 0;
         }
 
-        .box-blue { background: rgba(20, 184, 166, 0.1); color: #14B8A6; }
-        .box-emerald { background: rgba(15, 118, 110, 0.1); color: #0F766E; }
+        .box-blue { background: rgba(24, 24, 27, 0.1); color: #18181B; }
+        .box-emerald { background: rgba(39, 39, 42, 0.1); color: #27272A; }
 
         .channel-label {
           display: block;
@@ -573,14 +573,14 @@ export default function Contact() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.04em;
-          color: #64748B;
+          color: #71717A;
         }
 
         .channel-val {
           margin: 2px 0 0 0;
           font-size: 0.86rem;
           font-weight: 700;
-          color: #0F172A;
+          color: #09090B;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -588,7 +588,7 @@ export default function Contact() {
 
         .channel-arrow {
           margin-left: auto;
-          color: #94A3B8;
+          color: #A1A1AA;
           transition: all 0.2s ease;
           flex-shrink: 0;
         }

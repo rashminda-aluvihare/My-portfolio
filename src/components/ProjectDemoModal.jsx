@@ -52,7 +52,7 @@ export default function ProjectDemoModal({ demoType, onClose }) {
           background: 'rgba(15, 15, 25, 0.75)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           borderRadius: '24px',
-          boxShadow: '0 25px 50px -12px rgba(20, 184, 166, 0.15)',
+          boxShadow: '0 25px 50px -12px rgba(24, 24, 27, 0.15)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -73,7 +73,7 @@ export default function ProjectDemoModal({ demoType, onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
-                background: 'rgba(20, 184, 166, 0.1)',
+                background: 'rgba(24, 24, 27, 0.1)',
                 padding: '10px',
                 borderRadius: '12px',
                 color: 'var(--accent-cyan)',
@@ -393,8 +393,8 @@ function FixedDepositCalculator() {
           
           <div
             style={{
-              background: 'rgba(20, 184, 166, 0.03)',
-              border: '1px solid rgba(20, 184, 166, 0.15)',
+              background: 'rgba(24, 24, 27, 0.03)',
+              border: '1px solid rgba(24, 24, 27, 0.15)',
               borderRadius: '12px',
               padding: '16px',
               textAlign: 'center',
@@ -459,7 +459,7 @@ function FixedDepositCalculator() {
             <div
               style={{
                 width: `${results.principalPercentage}%`,
-                background: '#475569',
+                background: '#3F3F46',
                 height: '100%',
                 transition: 'width 0.4s ease-out',
               }}
@@ -490,7 +490,7 @@ function FixedDepositCalculator() {
           {/* Chart Legend */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginTop: '12px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem' }}>
-              <span style={{ width: '10px', height: '10px', background: '#475569', borderRadius: '50%' }} />
+              <span style={{ width: '10px', height: '10px', background: '#3F3F46', borderRadius: '50%' }} />
               <span style={{ color: 'var(--text-secondary)' }}>Principal ({results.principalPercentage}%)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem' }}>
@@ -534,7 +534,7 @@ function LoanSavingsCalculator() {
           onClick={() => setActiveTab('loan')}
           style={{
             flex: 1,
-            background: activeTab === 'loan' ? 'rgba(20, 184, 166, 0.12)' : 'none',
+            background: activeTab === 'loan' ? 'rgba(24, 24, 27, 0.12)' : 'none',
             border: 'none',
             outline: 'none',
             color: activeTab === 'loan' ? 'var(--accent-cyan)' : 'var(--text-secondary)',
@@ -558,7 +558,7 @@ function LoanSavingsCalculator() {
           onClick={() => setActiveTab('savings')}
           style={{
             flex: 1,
-            background: activeTab === 'savings' ? 'rgba(20, 184, 166, 0.12)' : 'none',
+            background: activeTab === 'savings' ? 'rgba(24, 24, 27, 0.12)' : 'none',
             border: 'none',
             outline: 'none',
             color: activeTab === 'savings' ? 'var(--accent-cyan)' : 'var(--text-secondary)',
@@ -826,8 +826,8 @@ function LoanCalculator() {
         
         <div
           style={{
-            background: 'rgba(20, 184, 166, 0.03)',
-            border: '1px solid rgba(20, 184, 166, 0.15)',
+            background: 'rgba(24, 24, 27, 0.03)',
+            border: '1px solid rgba(24, 24, 27, 0.15)',
             borderRadius: '12px',
             padding: '16px',
             textAlign: 'center',
@@ -873,7 +873,7 @@ function LoanCalculator() {
       {/* Segmented Cost Breakdown Bar */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <div style={{ height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '99px', overflow: 'hidden', display: 'flex' }}>
-          <div style={{ width: `${calculations.principalPercentage}%`, background: '#475569', height: '100%' }} />
+          <div style={{ width: `${calculations.principalPercentage}%`, background: '#3F3F46', height: '100%' }} />
           <div style={{ width: `${calculations.interestPercentage}%`, background: 'var(--accent-cyan)', height: '100%' }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -1104,8 +1104,8 @@ function SavingsCalculator() {
         
         <div
           style={{
-            background: 'rgba(20, 184, 166, 0.03)',
-            border: '1px solid rgba(20, 184, 166, 0.15)',
+            background: 'rgba(24, 24, 27, 0.03)',
+            border: '1px solid rgba(24, 24, 27, 0.15)',
             borderRadius: '12px',
             padding: '16px',
             textAlign: 'center',
@@ -1151,7 +1151,7 @@ function SavingsCalculator() {
       {/* Segmented growth bar */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <div style={{ height: '10px', background: 'rgba(255,255,255,0.06)', borderRadius: '99px', overflow: 'hidden', display: 'flex' }}>
-          <div style={{ width: `${data.investedPercentage}%`, background: '#475569', height: '100%' }} />
+          <div style={{ width: `${data.investedPercentage}%`, background: '#3F3F46', height: '100%' }} />
           <div style={{ width: `${data.interestPercentage}%`, background: 'var(--accent-cyan)', height: '100%' }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>

@@ -4,7 +4,7 @@ import fundManagementImg from '../assets/fund_management.png';
 import agronexaImg from '../assets/agronexa.png';
 import fixedDepositImg from '../assets/fixed_deposit.png';
 import loanSavingsImg from '../assets/loan_savings.png';
-import portfolioProjectImg from '../assets/portfolioproject.png';
+import portfolioProjectImg from '../assets/portfolioproject.jpg';
 import vaduMaduwaImg from '../assets/vadumaduwa.png';
 
 export const caseStudiesData = {

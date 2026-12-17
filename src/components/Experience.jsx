@@ -84,7 +84,7 @@ export default function Experience() {
                         }}
                       />
                     ) : (
-                      <Briefcase size={26} color="#14B8A6" />
+                      <Briefcase size={26} color="#18181B" />
                     )}
                   </div>
                   <div>

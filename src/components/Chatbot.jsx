@@ -226,7 +226,7 @@ export default function Chatbot() {
             width: '54px',
             height: '54px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #14B8A6, #0F766E)',
+            background: 'linear-gradient(135deg, #18181B, #27272A)',
             color: '#ffffff',
             border: 'none',
             cursor: 'pointer',
@@ -234,7 +234,7 @@ export default function Chatbot() {
             alignItems: 'center',
             justifyContent: 'center',
             transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-            boxShadow: '0 8px 24px rgba(20, 184, 166, 0.4)',
+            boxShadow: '0 8px 24px rgba(24, 24, 27, 0.4)',
             outline: 'none',
           }}
         >
@@ -250,7 +250,7 @@ export default function Chatbot() {
                   height: '38px',
                   borderRadius: '50%',
                   objectFit: 'cover',
-                  filter: 'drop-shadow(0 0 6px rgba(20, 184, 166, 0.8))'
+                  filter: 'drop-shadow(0 0 6px rgba(24, 24, 27, 0.8))'
                 }}
               />
               <Sparkles
@@ -331,7 +331,7 @@ export default function Chatbot() {
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px rgba(20, 184, 166, 0.15)',
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px rgba(24, 24, 27, 0.15)',
             border: '1px solid var(--card-border)',
             background: 'var(--card-bg)',
             backdropFilter: 'blur(20px)',
@@ -342,7 +342,7 @@ export default function Chatbot() {
           <div
             style={{
               padding: '16px 20px',
-              background: 'linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(15, 118, 110, 0.15))',
+              background: 'linear-gradient(135deg, rgba(24, 24, 27, 0.15), rgba(39, 39, 42, 0.15))',
               borderBottom: '1px solid var(--card-border)',
               display: 'flex',
               alignItems: 'center',
@@ -356,13 +356,13 @@ export default function Chatbot() {
                   width: '42px',
                   height: '42px',
                   borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #14B8A6, #0F766E)',
+                  background: 'linear-gradient(135deg, #18181B, #27272A)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   overflow: 'hidden',
                   padding: '2px',
-                  boxShadow: '0 0 12px rgba(20, 184, 166, 0.4)'
+                  boxShadow: '0 0 12px rgba(24, 24, 27, 0.4)'
                 }}
               >
                 <img
@@ -378,7 +378,7 @@ export default function Chatbot() {
                     width: '10px',
                     height: '10px',
                     borderRadius: '50%',
-                    background: '#2DD4BF',
+                    background: '#D4D4D8',
                     border: '2px solid var(--card-bg)',
                   }}
                 />
@@ -386,7 +386,7 @@ export default function Chatbot() {
 
               <div>
                 <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  Rashminda AI <Sparkles size={14} style={{ color: '#2DD4BF' }} />
+                  Rashminda AI <Sparkles size={14} style={{ color: '#D4D4D8' }} />
                 </h4>
                 <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                   Always active • Ask me anything
@@ -469,7 +469,7 @@ export default function Chatbot() {
                     padding: '12px 16px',
                     borderRadius: msg.sender === 'user' ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
                     background: msg.sender === 'user'
-                      ? 'linear-gradient(135deg, #14B8A6, #0F766E)'
+                      ? 'linear-gradient(135deg, #18181B, #27272A)'
                       : 'var(--bg-secondary)',
                     color: msg.sender === 'user' ? '#ffffff' : 'var(--text-secondary)',
                     border: msg.sender === 'user' ? 'none' : '1px solid var(--card-border)',
@@ -490,9 +490,9 @@ export default function Chatbot() {
                         marginTop: '8px',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        background: 'rgba(20, 184, 166, 0.15)',
-                        border: '1px solid rgba(20, 184, 166, 0.35)',
-                        color: '#14B8A6',
+                        background: 'rgba(24, 24, 27, 0.15)',
+                        border: '1px solid rgba(24, 24, 27, 0.35)',
+                        color: '#18181B',
                         fontSize: '0.8rem',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -531,20 +531,20 @@ export default function Chatbot() {
                         style={{
                           padding: '6px 12px',
                           borderRadius: '16px',
-                          background: 'rgba(20, 184, 166, 0.1)',
-                          border: '1px solid rgba(20, 184, 166, 0.25)',
-                          color: '#14B8A6',
+                          background: 'rgba(24, 24, 27, 0.1)',
+                          border: '1px solid rgba(24, 24, 27, 0.25)',
+                          color: '#18181B',
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           transition: 'all 0.2s',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.background = 'rgba(20, 184, 166, 0.22)';
+                          e.currentTarget.style.background = 'rgba(24, 24, 27, 0.22)';
                           e.currentTarget.style.transform = 'translateY(-1px)';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.background = 'rgba(20, 184, 166, 0.1)';
+                          e.currentTarget.style.background = 'rgba(24, 24, 27, 0.1)';
                           e.currentTarget.style.transform = 'none';
                         }}
                       >
@@ -559,9 +559,9 @@ export default function Chatbot() {
             {/* Typing Indicator */}
             {isTyping && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', background: 'var(--bg-secondary)', borderRadius: '16px', width: 'fit-content', border: '1px solid var(--card-border)' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#14B8A6', animation: 'bounce 1s infinite 0.1s' }}></span>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#14B8A6', animation: 'bounce 1s infinite 0.2s' }}></span>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#14B8A6', animation: 'bounce 1s infinite 0.3s' }}></span>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#18181B', animation: 'bounce 1s infinite 0.1s' }}></span>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#18181B', animation: 'bounce 1s infinite 0.2s' }}></span>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#18181B', animation: 'bounce 1s infinite 0.3s' }}></span>
               </div>
             )}
 
@@ -599,7 +599,7 @@ export default function Chatbot() {
                   fontSize: '0.88rem',
                   outline: 'none',
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#14B8A6')}
+                onFocus={(e) => (e.target.style.borderColor = '#18181B')}
                 onBlur={(e) => (e.target.style.borderColor = 'var(--card-border)')}
               />
               <button
@@ -609,7 +609,7 @@ export default function Chatbot() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '50%',
-                  background: inputMsg.trim() ? '#14B8A6' : 'rgba(255,255,255,0.1)',
+                  background: inputMsg.trim() ? '#18181B' : 'rgba(255,255,255,0.1)',
                   color: inputMsg.trim() ? '#FFFFFF' : 'var(--text-secondary)',
                   border: 'none',
                   display: 'flex',
