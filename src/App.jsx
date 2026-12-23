@@ -20,12 +20,12 @@ import Contact from './components/sections/Contact';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio-theme-v2') || 'light';
+    return localStorage.getItem('portfolio-theme-v3') || 'dark';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme-v2', theme);
+    localStorage.setItem('portfolio-theme-v3', theme);
   }, [theme]);
 
   const toggleTheme = () => {

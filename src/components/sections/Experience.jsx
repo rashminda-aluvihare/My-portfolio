@@ -96,24 +96,6 @@ export default function Experience() {
                     </h4>
                   </div>
                 </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span
-                    style={{
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      color: 'var(--color-accent)',
-                      background: 'var(--color-accent-subtle)',
-                      border: '1px solid var(--color-border)',
-                      padding: '5px 14px',
-                      borderRadius: '999px',
-                      fontFamily: 'var(--font-display)',
-                    }}
-                  >
-                    {exp.type}
-                  </span>
-                  <span className="card-index">{exp.index}</span>
-                </div>
               </div>
 
               {/* Meta information row (Duration, Location) */}

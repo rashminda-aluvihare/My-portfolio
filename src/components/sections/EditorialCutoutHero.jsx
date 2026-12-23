@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BarChart3, Code2, GitFork, Landmark, Send } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import './editorial-cutout-hero.css';
 
 const LERP_FACTOR = 0.085;
@@ -11,21 +11,12 @@ const HOME_EDITORIAL_CONFIG = {
     'RASHMINDA ALUVIHARE',
   ],
   row2Items: [
-    'SOFTWARE ENGINEERING',
     'BUSINESS ANALYSIS',
-    'BANKING TECHNOLOGY',
     'PROJECT MANAGEMENT',
-    'SOFTWARE ENGINEERING',
-    'BUSINESS ANALYSIS',
+    'FINTECH',
   ],
   bioPrefix: 'Turning business requirements into practical digital solutions for a ',
   bioHighlight: 'better tomorrow.',
-  domains: [
-    { label: 'Software Engineering', Icon: Code2 },
-    { label: 'Business Analysis', Icon: BarChart3 },
-    { label: 'Banking Technology', Icon: Landmark },
-    { label: 'Project Management', Icon: GitFork },
-  ],
   primaryCta: { label: 'View My Projects', href: '#projects' },
   secondaryCta: { label: "Let's Connect", href: '#contact' },
   cutoutSrc: '/images/hero/hero-cutout.png',
@@ -123,9 +114,6 @@ export default function EditorialCutoutHero() {
         if (row1Ref.current) {
           row1Ref.current.style.transform = `translate3d(${(-p * 52).toFixed(3)}vw, 0, 0)`;
         }
-        if (row2Ref.current) {
-          row2Ref.current.style.transform = `translate3d(${(p * 38).toFixed(3)}vw, 0, 0)`;
-        }
       }
 
       frameIdRef.current = window.requestAnimationFrame(tick);
@@ -179,15 +167,21 @@ export default function EditorialCutoutHero() {
         </div>
 
         <div className="editorial-hero-row-reveal editorial-hero-row-reveal--2">
-          <div ref={row2Ref} className="editorial-hero-row editorial-hero-row--2">
-            {HOME_EDITORIAL_CONFIG.row2Items.map((text, idx) => (
-              <span key={`r2-${idx}`} className="editorial-hero-chunk">
-                {text}
-                {idx < HOME_EDITORIAL_CONFIG.row2Items.length - 1 && (
-                  <span className="editorial-hero-sep">/</span>
-                )}
-              </span>
-            ))}
+          <div ref={row2Ref} className="editorial-hero-row editorial-hero-row--2 editorial-hero-marquee">
+            <div className="editorial-hero-marquee-track">
+              {[0, 1].map((dupIdx) => (
+                <div key={`r2-grp-${dupIdx}`} className="editorial-hero-marquee-group">
+                  {[0, 1].map((repIdx) =>
+                    HOME_EDITORIAL_CONFIG.row2Items.map((text, idx) => (
+                      <span key={`r2-${dupIdx}-${repIdx}-${idx}`} className="editorial-hero-chunk">
+                        {text}
+                        <span className="editorial-hero-sep">/</span>
+                      </span>
+                    ))
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -231,16 +225,6 @@ export default function EditorialCutoutHero() {
             </span>
           </p>
 
-          {/* Balanced 2x2 Domain Pills Grid */}
-          <ul className="editorial-hero-domains" aria-label="Core areas of expertise">
-            {HOME_EDITORIAL_CONFIG.domains.map(({ label, Icon }) => (
-              <li key={label} className="editorial-hero-domain-chip">
-                <Icon size={14} strokeWidth={1.9} className="editorial-hero-domain-icon" aria-hidden="true" />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-
           <div className="editorial-hero-actions">
             <a
               href={HOME_EDITORIAL_CONFIG.primaryCta.href}
@@ -254,7 +238,7 @@ export default function EditorialCutoutHero() {
               className="editorial-hero-btn editorial-hero-btn--outline"
             >
               <span>{HOME_EDITORIAL_CONFIG.secondaryCta.label}</span>
-              <Send size={13} aria-hidden="true" />
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>

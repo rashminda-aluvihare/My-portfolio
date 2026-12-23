@@ -5,6 +5,7 @@ function InteractiveSkillsRow({ skills, reverse = false, speed = 0.85 }) {
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
+  const positionRef = useRef(0);
   const isPausedRef = useRef(false);
   const resumeTimerRef = useRef(null);
   const animFrameIdRef = useRef(null);
@@ -18,24 +19,38 @@ function InteractiveSkillsRow({ skills, reverse = false, speed = 0.85 }) {
     const el = containerRef.current;
     if (!el) return;
 
-    // Set initial scroll offset for reverse direction so it has buffer
-    const halfWidth = el.scrollWidth / 2;
-    if (reverse && el.scrollLeft === 0) {
-      el.scrollLeft = halfWidth;
+    // Initialize float scroll position (avoids browser integer truncation on += < 1px)
+    const initialHalf = el.scrollWidth / 2;
+    if (reverse && el.scrollLeft === 0 && initialHalf > 0) {
+      el.scrollLeft = initialHalf;
+      positionRef.current = initialHalf;
+    } else {
+      positionRef.current = el.scrollLeft;
     }
 
-    const step = () => {
+    let lastTime = performance.now();
+    const pixelsPerSecond = speed * 60;
+
+    const step = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
       if (!isPausedRef.current && !isDraggingRef.current && el) {
-        if (!reverse) {
-          el.scrollLeft += speed;
-          if (el.scrollLeft >= halfWidth) {
-            el.scrollLeft -= halfWidth;
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0) {
+          const delta = pixelsPerSecond * dt;
+          if (!reverse) {
+            positionRef.current += delta;
+            if (positionRef.current >= halfWidth) {
+              positionRef.current -= halfWidth;
+            }
+          } else {
+            positionRef.current -= delta;
+            if (positionRef.current <= 5) {
+              positionRef.current += halfWidth;
+            }
           }
-        } else {
-          el.scrollLeft -= speed;
-          if (el.scrollLeft <= 5) {
-            el.scrollLeft += halfWidth;
-          }
+          el.scrollLeft = positionRef.current;
         }
       }
       animFrameIdRef.current = requestAnimationFrame(step);
@@ -57,6 +72,9 @@ function InteractiveSkillsRow({ skills, reverse = false, speed = 0.85 }) {
   const resumeAutoScroll = (delay = 1400) => {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
+      if (containerRef.current) {
+        positionRef.current = containerRef.current.scrollLeft;
+      }
       isPausedRef.current = false;
     }, delay);
   };
@@ -90,8 +108,11 @@ function InteractiveSkillsRow({ skills, reverse = false, speed = 0.85 }) {
     el.scrollLeft = scrollLeftRef.current - walk;
 
     const halfWidth = el.scrollWidth / 2;
-    if (el.scrollLeft >= halfWidth) el.scrollLeft -= halfWidth;
-    if (el.scrollLeft <= 0) el.scrollLeft += halfWidth;
+    if (halfWidth > 0) {
+      if (el.scrollLeft >= halfWidth) el.scrollLeft -= halfWidth;
+      if (el.scrollLeft <= 0) el.scrollLeft += halfWidth;
+    }
+    positionRef.current = el.scrollLeft;
   };
 
   const handleMouseUpOrLeave = () => {
@@ -99,8 +120,11 @@ function InteractiveSkillsRow({ skills, reverse = false, speed = 0.85 }) {
       isDraggingRef.current = false;
       if (containerRef.current) {
         containerRef.current.style.cursor = 'grab';
+        positionRef.current = containerRef.current.scrollLeft;
       }
       resumeAutoScroll(1400);
+    } else if (isPausedRef.current) {
+      resumeAutoScroll(300);
     }
   };
 
@@ -382,6 +406,7 @@ export default function Skills() {
           width: 100%;
           overflow-x: auto;
           overflow-y: hidden;
+          scroll-behavior: auto;
           scrollbar-width: none;
           -ms-overflow-style: none;
           -webkit-overflow-scrolling: touch;

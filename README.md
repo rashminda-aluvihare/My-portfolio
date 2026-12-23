@@ -174,7 +174,7 @@ npm run build
 
 - 📧 **Email**: [rashmindaluvihare@gmail.com](mailto:rashmindaluvihare@gmail.com)
 - 📱 **WhatsApp / Mobile**: [+94 77 974 3901](https://wa.me/94779743901)
-- 💼 **LinkedIn**: [Rashminda Aluvihare](https://linkedin.com)
+- 💼 **LinkedIn**: [Rashminda Aluvihare](https://www.linkedin.com/in/rashmindaaluvihare)
 - 🐙 **GitHub**: [@rashminda-aluvihare](https://github.com/rashminda-aluvihare)
 
 ---

@@ -1020,6 +1020,34 @@ h6 {
   stroke: #FFFFFF;
 }
 
+[data-theme="light"] a.floating-social-btn--brand.floating-social-btn--github {
+  color: #181717;
+}
+
+[data-theme="dark"] a.floating-social-btn--brand.floating-social-btn--github {
+  color: #FFFFFF;
+}
+
+[data-theme="light"] a.floating-social-btn--brand:hover {
+  background: #FFFFFF !important;
+  color: #181717 !important;
+  border-color: rgba(24, 24, 27, 0.14) !important;
+  transform: scale(1.14) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16) !important;
+}
+
+[data-theme="dark"] a.floating-social-btn--brand:hover {
+  background: #27272A !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: scale(1.14) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48) !important;
+}
+
+.floating-social-btn--brand:hover svg {
+  stroke: none;
+}
+
 .floating-social-tooltip {
   position: absolute;
   right: 52px;
