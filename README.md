@@ -100,32 +100,41 @@ Built with **React 19** and **Vite**, the application features a custom **Glassm
 
 ```text
 portfolio/
-├── public/                     # Static assets & favicon
-├── src/
-│   ├── assets/                 # Images, logos & certificates
-│   ├── components/             # React UI Components
-│   │   ├── About.jsx           # Personal Bio & Overview
-│   │   ├── Activities.jsx      # Leadership & Extracurriculars
-│   │   ├── Background.jsx      # Animated Particle Canvas
-│   │   ├── Certifications.jsx  # Cisco Certifications & Lightbox Modal
-│   │   ├── Chatbot.jsx         # Embedded AI Assistant Floating Bot
-│   │   ├── Contact.jsx         # Contact Form & Direct Links
-│   │   ├── Education.jsx       # Academic Qualifications (SLIATE & IBSL)
-│   │   ├── Experience.jsx      # Work Experience Timeline
-│   │   ├── Hero.jsx            # Hero Banner & Interactive Terminal
-│   │   ├── Navbar.jsx          # Glassmorphic Dock & Theme Switcher
-│   │   ├── Projects.jsx        # Project Cards & Case Studies
-│   │   ├── Skills.jsx          # Interactive Skills Grid with Filters
-│   │   └── SplashScreen.jsx    # Animated Loader Screen
-│   ├── data/                   # Data arrays (Case studies, activities)
-│   ├── App.jsx                 # Main Application Container
-│   ├── main.jsx                # Application Entry Point
-│   └── index.css               # Design Tokens, Utility Classes & Themes
-├── index.html                  # HTML5 Template & Metadata
-├── package.json                # Project Dependencies & Scripts
-├── README.md                   # Project Documentation
-└── vite.config.js              # Vite Build Configuration
+├── .env.example                # Safe environment variable template (copy to .env)
+├── .gitignore                  # Protects .env, secrets & local archive/ from Git
+├── index.html                  # HTML5 Entry Template & SEO Metadata
+├── package.json                # Dependencies & Scripts
+├── vercel.json                 # Vercel Routing Config
+├── vite.config.js              # Vite Build Configuration
+├── public/                     # Public static files served directly at /
+│   ├── favicon.svg
+│   └── images/
+│       ├── blogs/              # Blog card thumbnails
+│       └── hero/               # Editorial hero images
+└── src/
+    ├── main.jsx                # React Entry Point
+    ├── App.jsx                 # Main Application Layout
+    ├── index.css               # Global Design Tokens, Styles & Themes
+    ├── assets/                 # Imported media organized by category
+    │   ├── activities/         # Event & visit photos
+    │   ├── certifications/     # Certificate images
+    │   ├── logos/              # Education & company logos
+    │   ├── profile/            # Profile portrait
+    │   ├── projects/           # Project screenshots
+    │   └── textures/           # 3D globe textures
+    ├── components/
+    │   ├── layout/             # Navbar, FloatingControls, FullPortfolioBackground
+    │   ├── modals/             # CaseStudyModal, ProjectDemoModal
+    │   ├── sections/           # EditorialCutoutHero, About, Experience, Projects, Education, Certifications, Skills, Activities, Blogs, Contact
+    │   └── ui/                 # CinematicPreloader, CustomCursor, ScrollAtmosphere, ScrollReveal, SectionTransitions, WorldConnectingGlobe
+    ├── config/
+    │   └── heroConfig.js       # Hero text & image configuration
+    └── data/
+        ├── activitiesData.js   # Activities content
+        └── caseStudiesData.js  # Project case studies content
 ```
+
+> Local-only archived files (CVs, unused components, legacy vanilla files, duplicate drafts) are stored in `archive/` and excluded from Git via `.gitignore`.
 
 ---
 

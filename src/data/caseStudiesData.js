@@ -1,11 +1,11 @@
 // Structured Case Studies Data for Personal Portfolio Projects
-import finbridgeImg from '../assets/finbridge.png';
-import fundManagementImg from '../assets/fund_management.png';
-import agronexaImg from '../assets/agronexa.png';
-import fixedDepositImg from '../assets/fixed_deposit.png';
-import loanSavingsImg from '../assets/loan_savings.png';
-import portfolioProjectImg from '../assets/portfolioproject.png';
-import vaduMaduwaImg from '../assets/vadumaduwa.png';
+import finbridgeImg from '../assets/projects/finbridge.png';
+import fundManagementImg from '../assets/projects/fund_management.png';
+import agronexaImg from '../assets/projects/agronexa.png';
+import fixedDepositImg from '../assets/projects/fixed_deposit.png';
+import loanSavingsImg from '../assets/projects/loan_savings.png';
+import portfolioProjectImg from '../assets/projects/portfolioproject.jpg';
+import vaduMaduwaImg from '../assets/projects/vadumaduwa.png';
 
 export const caseStudiesData = {
   'finbridge': {

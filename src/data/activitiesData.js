@@ -1,11 +1,11 @@
-import visit99x1 from '../assets/99xvisit1.jpg';
-import visit99x2 from '../assets/99xvisit2.jpg';
+import visit99x1 from '../assets/activities/99xvisit1.jpg';
+import visit99x2 from '../assets/activities/99xvisit2.jpg';
 
-import fintech1 from '../assets/fintech1.jpg';
-import fintech2 from '../assets/fintech2.jpg';
-import fintech3 from '../assets/fintech3.jpg';
-import fintech4 from '../assets/fintech4.jpg';
-import fintech5 from '../assets/fintech5.jpg';
+import fintech1 from '../assets/activities/fintech1.jpg';
+import fintech2 from '../assets/activities/fintech2.jpg';
+import fintech3 from '../assets/activities/fintech3.jpg';
+import fintech4 from '../assets/activities/fintech4.jpg';
+import fintech5 from '../assets/activities/fintech5.jpg';
 
 export const activitiesData = [
   {

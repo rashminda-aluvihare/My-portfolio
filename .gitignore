@@ -12,10 +12,21 @@ dist
 dist-ssr
 *.local
 
-# Local env files
+# Local env files & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.pfx
+
+# Private / archived local files (not pushed to Git)
+archive/
+private/
+
+# Deployment cache
+.vercel
 
 # Editor directories and files
 .vscode/*
