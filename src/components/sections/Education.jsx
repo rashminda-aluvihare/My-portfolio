@@ -12,6 +12,7 @@ export default function Education() {
       location: 'Dehiwala / Colombo, Sri Lanka',
       duration: '2024 - 2026',
       qualificationLevel: 'NVQ Level 6 Equivalent',
+      gpa: '3.78',
       logo: sliateLogo,
     },
     {
@@ -118,6 +119,13 @@ export default function Education() {
                   <div className="education-qual-line">
                     <Layers size={14} style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: '2px' }} />
                     <span>{edu.qualificationLevel}</span>
+                  </div>
+                )}
+
+                {edu.gpa && (
+                  <div className="education-gpa-badge">
+                    <Award size={14} style={{ flexShrink: 0 }} />
+                    <span>GPA: {edu.gpa}</span>
                   </div>
                 )}
               </div>
@@ -249,6 +257,23 @@ export default function Education() {
           color: var(--color-text-primary);
           font-weight: 600;
           line-height: 1.45;
+        }
+
+        .education-gpa-badge {
+          display: inline-flex;
+          align-items: center;
+          align-self: flex-start;
+          gap: 6px;
+          margin-top: 2px;
+          padding: 5px 12px;
+          border-radius: 8px;
+          background: var(--color-text-primary);
+          color: var(--color-bg);
+          font-size: 0.82rem;
+          font-weight: 800;
+          letter-spacing: 0.01em;
+          font-family: var(--font-display);
+          box-shadow: 0 4px 12px var(--color-accent-glow);
         }
 
         @media (max-width: 1024px) {

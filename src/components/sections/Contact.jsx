@@ -17,8 +17,8 @@ export default function Contact() {
   const [status, setStatus] = useState('idle');
   const [emailError, setEmailError] = useState('');
 
-  const isValidGmail = (val) => {
-    return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(val.trim());
+  const isValidEmail = (val) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
   };
 
   const handleInputChange = (e) => {
@@ -26,7 +26,7 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
 
     if (name === 'email' && emailError) {
-      if (!value.trim() || isValidGmail(value)) {
+      if (!value.trim() || isValidEmail(value)) {
         setEmailError('');
       }
     }
@@ -34,8 +34,8 @@ export default function Contact() {
 
   const handleEmailBlur = (e) => {
     const val = e.target.value.trim();
-    if (val && !isValidGmail(val)) {
-      setEmailError('Please enter a valid Gmail address (must end with @gmail.com)');
+    if (val && !isValidEmail(val)) {
+      setEmailError('Please enter a valid email address');
     } else {
       setEmailError('');
     }
@@ -43,13 +43,20 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const senderName = formData.name.trim();
     const emailVal = formData.email.trim();
-    if (!formData.name.trim() || !emailVal || !formData.message.trim()) return;
+    const subjectVal = formData.subject.trim();
+    const messageVal = formData.message.trim();
+    if (!senderName || !emailVal || !messageVal) return;
 
-    if (!isValidGmail(emailVal)) {
-      setEmailError('Please enter a valid Gmail address (must end with @gmail.com)');
+    if (!isValidEmail(emailVal)) {
+      setEmailError('Please enter a valid email address');
       return;
     }
+
+    const emailSubject = subjectVal
+      ? `${subjectVal} — from ${senderName}`
+      : `Portfolio Message from ${senderName}`;
 
     setEmailError('');
     setStatus('sending');
@@ -65,10 +72,12 @@ export default function Contact() {
           },
           body: JSON.stringify({
             access_key: WEB3FORMS_ACCESS_KEY,
-            name: formData.name,
-            email: formData.email,
-            subject: formData.subject || `Portfolio Message from ${formData.name}`,
-            message: formData.message,
+            from_name: senderName,
+            name: senderName,
+            email: emailVal,
+            replyto: emailVal,
+            subject: emailSubject,
+            message: messageVal,
           }),
         });
 
@@ -97,10 +106,10 @@ export default function Contact() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          _subject: `Portfolio Message: ${formData.subject || 'New Contact'} (from ${formData.name})`,
-          message: formData.message,
+          name: senderName,
+          email: emailVal,
+          _subject: emailSubject,
+          message: messageVal,
           _template: "table",
           _captcha: "false",
         }),
@@ -304,13 +313,11 @@ export default function Contact() {
                     id="email"
                     name="email"
                     required
-                    pattern="[a-zA-Z0-9._%+\-]+@gmail\.com"
-                    title="Please enter a valid Gmail address (must end with @gmail.com)"
                     value={formData.email}
                     onChange={handleInputChange}
                     onBlur={handleEmailBlur}
                     className={`contact-input-light ${emailError ? 'contact-input-error' : ''}`}
-                    placeholder="kasun@gmail.com"
+                    placeholder="kasun@example.com"
                   />
                   {emailError && (
                     <span className="contact-error-msg">
