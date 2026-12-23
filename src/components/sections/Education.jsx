@@ -123,10 +123,7 @@ export default function Education() {
                 )}
 
                 {edu.gpa && (
-                  <div className="education-gpa-badge">
-                    <Award size={14} style={{ flexShrink: 0 }} />
-                    <span>GPA: {edu.gpa}</span>
-                  </div>
+                  <div className="education-gpa-badge">GPA: {edu.gpa}</div>
                 )}
               </div>
             </div>
@@ -263,17 +260,23 @@ export default function Education() {
           display: inline-flex;
           align-items: center;
           align-self: flex-start;
-          gap: 6px;
           margin-top: 2px;
           padding: 5px 12px;
           border-radius: 8px;
-          background: var(--color-text-primary);
-          color: var(--color-bg);
+          background: #18181B !important;
+          color: #FFFFFF !important;
+          border: 1px solid rgba(255, 255, 255, 0.22);
           font-size: 0.82rem;
           font-weight: 800;
           letter-spacing: 0.01em;
           font-family: var(--font-display);
-          box-shadow: 0 4px 12px var(--color-accent-glow);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        [data-theme="dark"] .education-gpa-badge {
+          background: rgba(255, 255, 255, 0.12) !important;
+          color: #FFFFFF !important;
+          border-color: rgba(255, 255, 255, 0.28);
         }
 
         @media (max-width: 1024px) {

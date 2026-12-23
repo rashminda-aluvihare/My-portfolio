@@ -55,7 +55,7 @@ export default function Contact() {
     }
 
     const emailSubject = subjectVal
-      ? `${subjectVal} — from ${senderName}`
+      ? `${subjectVal}`
       : `Portfolio Message from ${senderName}`;
 
     setEmailError('');
