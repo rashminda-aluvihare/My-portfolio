@@ -145,22 +145,24 @@ export default function Experience() {
         .exp-slot-banner {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 9.5;
+          height: 180px;
+          box-sizing: border-box;
           background: linear-gradient(145deg, #F8F8FA 0%, #FFFFFF 100%);
           border-bottom: 1px solid rgba(228, 228, 231, 0.7);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 28px;
+          padding: 20px 28px;
           overflow: hidden;
         }
 
         .exp-slot-logo {
-          max-width: 72%;
-          max-height: 78%;
+          max-width: 100%;
+          max-height: 100%;
           width: auto;
           height: auto;
           object-fit: contain;
+          display: block;
           border-radius: 10px;
           transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }

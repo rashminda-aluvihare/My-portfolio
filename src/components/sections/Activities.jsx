@@ -806,18 +806,22 @@ export default function Activities() {
           }
           .activity-cards-grid {
             display: flex;
+            align-items: stretch;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             gap: 16px;
-            padding-bottom: 6px;
+            padding: 4px 2px 8px;
             scrollbar-width: none;
           }
           .activity-cards-grid::-webkit-scrollbar {
             display: none;
           }
           .activity-card-slot {
-            flex: 0 0 86%;
-            scroll-snap-align: start;
+            flex: 0 0 100%;
+            width: 100%;
+            min-width: 100%;
+            scroll-snap-align: center;
+            height: auto;
           }
           .activity-mobile-indicators {
             display: flex;

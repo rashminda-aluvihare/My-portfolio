@@ -264,22 +264,24 @@ export default function Education() {
         .edu-slot-banner {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 9.5;
+          height: 180px;
+          box-sizing: border-box;
           background: linear-gradient(145deg, #F8F8FA 0%, #FFFFFF 100%);
           border-bottom: 1px solid rgba(228, 228, 231, 0.7);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 28px;
+          padding: 20px 28px;
           overflow: hidden;
         }
 
         .edu-slot-logo {
-          max-width: 68%;
-          max-height: 78%;
+          max-width: 100%;
+          max-height: 100%;
           width: auto;
           height: auto;
           object-fit: contain;
+          display: block;
           transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -485,18 +487,29 @@ export default function Education() {
           }
           .edu-cards-grid {
             display: flex;
+            align-items: stretch;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             gap: 16px;
-            padding-bottom: 6px;
+            padding: 4px 2px 8px;
             scrollbar-width: none;
           }
           .edu-cards-grid::-webkit-scrollbar {
             display: none;
           }
           .edu-card-slot {
-            flex: 0 0 86%;
-            scroll-snap-align: start;
+            flex: 0 0 100%;
+            width: 100%;
+            min-width: 100%;
+            scroll-snap-align: center;
+            height: auto;
+          }
+          .edu-slot-banner {
+            height: 155px;
+            padding: 18px 24px;
+          }
+          .edu-slot-body {
+            padding: 18px 20px 20px;
           }
           .edu-mobile-indicators {
             display: flex;
