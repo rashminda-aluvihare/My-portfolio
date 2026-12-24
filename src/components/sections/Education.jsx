@@ -14,6 +14,7 @@ export default function Education() {
       institution: 'Advanced Technological Institute (ATI), Dehiwala - SLIATE',
       location: 'Dehiwala / Colombo, Sri Lanka',
       duration: '2024 - 2026',
+      status: 'Completed',
       qualificationLevel: 'NVQ Level 6 Equivalent',
       gpa: '3.78',
       logo: sliateLogo,
