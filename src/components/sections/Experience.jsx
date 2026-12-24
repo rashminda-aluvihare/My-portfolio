@@ -1,4 +1,4 @@
-import { Briefcase, Layers, Award } from 'lucide-react';
+import { Briefcase, Layers } from 'lucide-react';
 import peoplesBankLogo from '../../assets/logos/peoplesbank.jpg';
 
 export default function Experience() {
@@ -49,10 +49,6 @@ export default function Experience() {
                   ) : (
                     <Briefcase size={48} color="#18181B" />
                   )}
-
-                  {exp.type && (
-                    <span className="exp-type-badge">{exp.type}</span>
-                  )}
                 </div>
 
                 {/* Card Content Body */}
@@ -62,7 +58,6 @@ export default function Experience() {
                       {exp.duration} · {exp.location}
                     </p>
                     <h3 className="exp-slot-title">{exp.role}</h3>
-                    <p className="exp-slot-company">{exp.company}</p>
                   </div>
 
                   {/* Card Footer */}
@@ -71,15 +66,6 @@ export default function Experience() {
                       <div className="exp-skills-line">
                         <Layers size={14} className="exp-skills-icon" />
                         <span>{exp.skills}</span>
-                      </div>
-                    )}
-
-                    {exp.certificate && (
-                      <div className="exp-badges-row">
-                        <span className="exp-cert-badge">
-                          <Award size={13} />
-                          <span>{exp.certificate}</span>
-                        </span>
                       </div>
                     )}
                   </div>

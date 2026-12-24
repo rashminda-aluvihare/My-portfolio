@@ -333,9 +333,9 @@
 }
 
 [data-theme="light"] .btn-case-study-action {
-  background: rgba(24, 24, 27, 0.1) !important;
-  border-color: rgba(24, 24, 27, 0.4) !important;
-  color: #27272A !important;
+  background: #16A34A !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
 }
 
 [data-theme="light"] .all-projects-modal-container {
@@ -1326,9 +1326,9 @@ h6 {
 }
 
 .btn-case-study-action {
-  background: #1C1C21 !important;
-  color: #F4F4F5 !important;
-  border: 1px solid #27272A !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #16A34A !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -1342,16 +1342,16 @@ h6 {
 }
 
 .btn-case-study-action:hover {
-  background: #27272A !important;
-  border-color: #18181B !important;
-  color: #F4F4F5 !important;
+  background: #15803D !important;
+  border-color: #15803D !important;
+  color: #FFFFFF !important;
   transform: translateY(-1px) !important;
 }
 
 .btn-github-action {
-  background: #141417 !important;
-  color: #F4F4F5 !important;
-  border: 1px solid #27272A !important;
+  background: #FFFFFF !important;
+  color: #09090B !important;
+  border: 1px solid #D4D4D8 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -1366,13 +1366,13 @@ h6 {
 }
 
 .btn-github-action:hover {
-  background: #1C1C21 !important;
-  color: #F4F4F5 !important;
-  border-color: #27272A !important;
+  background: #F4F4F5 !important;
+  color: #09090B !important;
+  border-color: #A1A1AA !important;
 }
 
 .btn-live-action {
-  background: var(--color-accent-gradient) !important;
+  background: #2563EB !important;
   color: #FFFFFF !important;
   border: none !important;
   display: inline-flex !important;
@@ -1385,12 +1385,13 @@ h6 {
   cursor: pointer !important;
   font-family: var(--font-display) !important;
   transition: all 0.2s ease !important;
-  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.35) !important;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35) !important;
 }
 
 .btn-live-action:hover {
+  background: #1D4ED8 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.5) !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5) !important;
 }
 
 /* ── ALL PROJECTS MODAL (Isolated Portal) ── */
@@ -1713,9 +1714,9 @@ h6 {
 }
 
 [data-theme="dark"] .btn-github-action {
-  background: #1C1C21 !important;
-  border-color: #27272A !important;
-  color: #F4F4F5 !important;
+  background: #FFFFFF !important;
+  border-color: #D4D4D8 !important;
+  color: #09090B !important;
 }
 
 [data-theme="dark"] .all-projects-modal-container {
