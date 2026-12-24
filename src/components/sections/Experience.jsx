@@ -10,7 +10,7 @@ export default function Experience() {
       location: 'Ukuwela Branch, Sri Lanka',
       duration: 'Jan 2024 - Jul 2024',
       type: 'Bank Internship',
-      skills: 'Branch Banking Operations, Financial Workflows & Staff Coordination',
+      skills: 'Branch Banking Operations, Financial Workflows',
       certificate: 'Service Letter',
     },
   ];
