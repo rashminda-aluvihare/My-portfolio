@@ -1,10 +1,13 @@
-import React from 'react';
-import { GraduationCap, Calendar, Globe, Layers, Award } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { GraduationCap, ChevronLeft, ChevronRight, Award, Layers } from 'lucide-react';
 import ibslLogo from '../../assets/logos/ibsl.png';
 import sliateLogo from '../../assets/logos/SLIATE_LOGO2.png';
 import stcLogo from '../../assets/logos/stc.png';
 
 export default function Education() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollContainerRef = useRef(null);
+
   const educations = [
     {
       degree: 'Higher National Diploma in Information Technology (HNDIT)',
@@ -36,262 +39,467 @@ export default function Education() {
     },
   ];
 
-  return (
-    <section id="education" className="section section-white" style={{ position: 'relative' }}>
-      <div className="container">
-        {/* Section Header */}
-        <div style={{ marginBottom: '44px' }}>
-          <h2
-            style={{
-              fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
-              fontWeight: 900,
-              color: 'var(--color-text-primary)',
-              letterSpacing: '-0.03em',
-              lineHeight: 1.15,
-              margin: 0,
-            }}
-          >
-            Education &amp; Qualifications
-          </h2>
-        </div>
+  const handleScroll = () => {
+    if (scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const cardWidth = container.offsetWidth * 0.8;
+      const index = Math.round(container.scrollLeft / (cardWidth || 1));
+      setActiveIndex(Math.min(Math.max(index, 0), educations.length - 1));
+    }
+  };
 
-        {/* Single-Row 3-Column Education Cards Grid */}
-        <div className="education-cards-row">
-          {educations.map((edu, idx) => (
-            <div key={idx} className="card-flat education-card-item">
-              {/* Top Row: Institution Logo + Optional Status Pill */}
-              <div className="education-card-top">
-                <div className="education-logo-box education-card-logo">
+  const scrollPrev = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -290, behavior: 'smooth' });
+    }
+  };
+
+  const scrollNext = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 290, behavior: 'smooth' });
+    }
+  };
+
+  const scrollToCard = (idx) => {
+    if (scrollContainerRef.current) {
+      const cards = scrollContainerRef.current.querySelectorAll('.edu-card-slot');
+      if (cards[idx]) {
+        cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      }
+    }
+  };
+
+  return (
+    <section
+      id="education"
+      className="section section-white"
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        padding: 'clamp(60px, 8vw, 95px) 0',
+      }}
+    >
+      <div className="container">
+        <div className="edu-inner-container">
+          {/* Section Header Row (matches Blogs & Activities) */}
+          <div className="edu-header-row">
+            <h2 className="edu-header-title">Education &amp; Qualifications</h2>
+
+            <div className="edu-mobile-nav-buttons">
+              <button
+                type="button"
+                onClick={scrollPrev}
+                aria-label="Previous qualification"
+                className="edu-nav-arrow-btn"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={scrollNext}
+                aria-label="Next qualification"
+                className="edu-nav-arrow-btn"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* Education Cards Grid - Desktop 3 Columns / Mobile Horizontal Carousel */}
+          <div
+            ref={scrollContainerRef}
+            onScroll={handleScroll}
+            className="edu-cards-grid"
+          >
+            {educations.map((edu, idx) => (
+              <article key={idx} className="edu-card-slot">
+                {/* Top Banner with Institution Logo (matches Blogs 16/9.5) */}
+                <div className="edu-slot-banner">
                   {edu.logo ? (
                     <img
                       src={edu.logo}
                       alt={edu.institution}
+                      className="edu-slot-logo"
                       loading="lazy"
                       decoding="async"
-                      width="46"
-                      height="46"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                        borderRadius: '8px',
-                      }}
                     />
                   ) : (
-                    <GraduationCap size={26} color="#18181B" />
+                    <GraduationCap size={48} color="#18181B" />
+                  )}
+
+                  {edu.status && (
+                    <span className="edu-status-badge">{edu.status}</span>
                   )}
                 </div>
 
-                {edu.status && (
-                  <span className="education-status-pill">{edu.status}</span>
-                )}
-              </div>
-
-              {/* Title & Institution */}
-              <div className="education-card-heading">
-                <h3 className="education-card-degree">{edu.degree}</h3>
-                <h4 className="education-card-institution">{edu.institution}</h4>
-              </div>
-
-              {/* Bottom Meta Information Box (pinned cleanly to bottom for uniform height) */}
-              <div className="education-meta-row education-card-meta">
-                <div className="education-meta-top">
-                  <div className="education-meta-item">
-                    <Calendar size={14} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-                    <span>{edu.duration}</span>
+                {/* Card Content Body */}
+                <div className="edu-slot-body">
+                  <div>
+                    <p className="edu-slot-meta">
+                      {edu.duration} · {edu.location}
+                    </p>
+                    <h3 className="edu-slot-title">{edu.degree}</h3>
+                    <p className="edu-slot-institution">{edu.institution}</p>
                   </div>
-                  {edu.location && (
-                    <div className="education-meta-item">
-                      <Globe size={14} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-                      <span>{edu.location}</span>
+
+                  {/* Card Footer */}
+                  <div className="edu-slot-footer">
+                    {edu.qualificationLevel && (
+                      <div className="edu-qual-line">
+                        <Layers size={14} className="edu-qual-icon" />
+                        <span>{edu.qualificationLevel}</span>
+                      </div>
+                    )}
+
+                    <div className="edu-badges-row">
+                      {edu.gpa && (
+                        <span className="edu-highlight-badge">GPA: {edu.gpa}</span>
+                      )}
+                      {edu.result && (
+                        <span className="edu-result-badge">
+                          <Award size={13} />
+                          <span>Results: {edu.result}</span>
+                        </span>
+                      )}
                     </div>
-                  )}
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                {edu.result && (
-                  <div className="education-result-badge">
-                    <Award size={13} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-                    <span>Results: {edu.result}</span>
-                  </div>
-                )}
-
-                {edu.qualificationLevel && (
-                  <div className="education-qual-line">
-                    <Layers size={14} style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: '2px' }} />
-                    <span>{edu.qualificationLevel}</span>
-                  </div>
-                )}
-
-                {edu.gpa && (
-                  <div className="education-gpa-badge">GPA: {edu.gpa}</div>
-                )}
-              </div>
-            </div>
-          ))}
+          {/* Mobile Swipe Dot Indicators */}
+          <div className="edu-mobile-indicators">
+            {educations.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => scrollToCard(i)}
+                aria-label={`Go to qualification ${i + 1}`}
+                className={`edu-dot ${activeIndex === i ? 'active' : ''}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
       <style>{`
-        .education-cards-row {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 22px;
-          align-items: stretch;
+        .edu-inner-container {
+          width: 100%;
+          margin: 0 auto;
         }
 
-        .education-card-item {
-          padding: 26px 26px 24px;
+        /* Header Row */
+        .edu-header-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 32px;
+        }
+
+        .edu-header-title {
+          font-size: clamp(2.1rem, 4vw, 3.2rem);
+          font-weight: 900;
+          color: var(--color-text-primary);
+          letter-spacing: -0.03em;
+          line-height: 1.15;
+          margin: 0;
+          font-family: var(--font-display);
+        }
+
+        .edu-mobile-nav-buttons {
+          display: none;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .edu-nav-arrow-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          border: 1px solid #E4E4E7;
+          color: #18181B;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] .edu-nav-arrow-btn {
+          background: #141417;
+          border-color: #27272A;
+          color: #F4F4F5;
+        }
+
+        /* Grid (matches Blogs 3 Columns) */
+        .edu-cards-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          width: 100%;
+        }
+
+        .edu-card-slot {
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          background: #FFFFFF;
+          border: 1px solid rgba(228, 228, 231, 0.95);
           border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 4px 20px rgba(9, 9, 11, 0.04);
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           height: 100%;
         }
 
-        .education-card-top {
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 12px;
+        .edu-card-slot:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 16px 36px rgba(24, 24, 27, 0.14);
+          border-color: rgba(24, 24, 27, 0.45);
         }
 
-        .education-card-logo {
-          background: #FFFFFF;
-          border: 1px solid var(--color-border);
-          border-radius: 14px;
-          padding: 5px;
-          width: 52px;
-          height: 52px;
+        /* Top Logo Banner (matches Blogs 16/9.5 ratio) */
+        .edu-slot-banner {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9.5;
+          background: linear-gradient(145deg, #F8F8FA 0%, #FFFFFF 100%);
+          border-bottom: 1px solid rgba(228, 228, 231, 0.7);
           display: flex;
           align-items: center;
           justify-content: center;
-          flex-shrink: 0;
+          padding: 28px;
           overflow: hidden;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
-        .education-status-pill {
+        .edu-slot-logo {
+          max-width: 68%;
+          max-height: 78%;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .edu-card-slot:hover .edu-slot-logo {
+          transform: scale(1.06);
+        }
+
+        .edu-status-badge {
+          position: absolute;
+          top: 12px;
+          right: 12px;
           font-size: 0.74rem;
           font-weight: 700;
-          color: var(--color-accent);
-          background: var(--color-accent-subtle);
-          border: 1px solid var(--color-border);
-          padding: 5px 12px;
-          border-radius: 999px;
+          padding: 5px 11px;
+          border-radius: 9999px;
+          background: rgba(9, 9, 11, 0.78);
+          color: #FFFFFF;
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
           font-family: var(--font-display);
           white-space: nowrap;
         }
 
-        .education-card-heading {
+        /* Card Content Body */
+        .edu-slot-body {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          justify-content: space-between;
+          padding: 22px 24px 24px;
+          flex: 1;
+          gap: 18px;
         }
 
-        .education-card-degree {
-          font-size: clamp(1.06rem, 1.35vw, 1.2rem);
-          font-weight: 800;
-          color: var(--color-text-primary);
-          letter-spacing: -0.02em;
-          margin: 0;
-          line-height: 1.3;
-        }
-
-        .education-card-institution {
-          font-size: 0.9rem;
-          color: var(--color-text-secondary);
+        .edu-slot-meta {
+          font-size: 0.8rem;
           font-weight: 600;
+          color: #71717A;
+          margin: 0 0 8px;
+        }
+
+        .edu-slot-title {
+          font-size: 1.14rem;
+          font-weight: 800;
+          line-height: 1.38;
+          color: #09090B;
           margin: 0;
-          line-height: 1.45;
-        }
-
-        .education-card-meta {
-          margin-top: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 9px;
-          padding: 13px 15px;
-          background: var(--color-bg-alt);
-          border-radius: 12px;
-          border: 1px solid var(--color-border);
-        }
-
-        .education-meta-top {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px 14px;
-        }
-
-        .education-meta-item {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 0.82rem;
-          color: var(--color-text-secondary);
-        }
-
-        .education-result-badge {
-          display: inline-flex;
-          align-items: center;
-          align-self: flex-start;
-          gap: 6px;
-          font-size: 0.78rem;
-          font-weight: 700;
-          color: var(--color-accent);
-          background: var(--color-accent-subtle);
-          border: 1px solid var(--color-border);
-          padding: 3px 10px;
-          border-radius: 6px;
+          letter-spacing: -0.02em;
           font-family: var(--font-display);
         }
 
-        .education-qual-line {
+        .edu-slot-institution {
+          font-size: 0.88rem;
+          color: #52525B;
+          margin: 6px 0 0;
+          line-height: 1.45;
+          font-weight: 500;
+        }
+
+        /* Footer */
+        .edu-slot-footer {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: auto;
+          padding-top: 14px;
+          border-top: 1px solid rgba(228, 228, 231, 0.8);
+        }
+
+        .edu-qual-line {
           display: flex;
           align-items: flex-start;
           gap: 7px;
-          font-size: 0.83rem;
-          color: var(--color-text-primary);
+          font-size: 0.82rem;
+          color: #3F3F46;
           font-weight: 600;
-          line-height: 1.45;
+          line-height: 1.4;
         }
 
-        .education-gpa-badge {
+        .edu-qual-icon {
+          flex-shrink: 0;
+          margin-top: 2px;
+          color: #71717A;
+        }
+
+        .edu-badges-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .edu-highlight-badge {
           display: inline-flex;
           align-items: center;
-          align-self: flex-start;
-          margin-top: 2px;
           padding: 5px 12px;
-          border-radius: 8px;
-          background: #18181B !important;
-          color: #FFFFFF !important;
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          font-size: 0.82rem;
-          font-weight: 800;
-          letter-spacing: 0.01em;
+          border-radius: 9999px;
+          background: #18181B;
+          color: #FFFFFF;
+          font-size: 0.8rem;
+          font-weight: 700;
           font-family: var(--font-display);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
         }
 
-        [data-theme="dark"] .education-gpa-badge {
-          background: rgba(255, 255, 255, 0.12) !important;
-          color: #FFFFFF !important;
-          border-color: rgba(255, 255, 255, 0.28);
+        .edu-result-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 5px 11px;
+          border-radius: 9999px;
+          background: #F4F4F5;
+          color: #18181B;
+          font-size: 0.78rem;
+          font-weight: 700;
+          font-family: var(--font-display);
         }
 
+        /* Dark Mode Overrides */
+        [data-theme="dark"] .edu-header-title {
+          color: #F4F4F5 !important;
+        }
+
+        [data-theme="dark"] .edu-card-slot {
+          background: #141417 !important;
+          border-color: #27272A !important;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        [data-theme="dark"] .edu-card-slot:hover {
+          border-color: #3F3F46 !important;
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+        }
+
+        [data-theme="dark"] .edu-slot-banner {
+          background: linear-gradient(145deg, #F4F4F5 0%, #FFFFFF 100%);
+          border-bottom-color: #27272A;
+        }
+
+        [data-theme="dark"] .edu-slot-title {
+          color: #FAFAFA;
+        }
+
+        [data-theme="dark"] .edu-slot-meta {
+          color: #A1A1AA;
+        }
+
+        [data-theme="dark"] .edu-slot-institution,
+        [data-theme="dark"] .edu-qual-line {
+          color: #D4D4D8;
+        }
+
+        [data-theme="dark"] .edu-slot-footer {
+          border-top-color: #27272A;
+        }
+
+        [data-theme="dark"] .edu-highlight-badge {
+          background: rgba(255, 255, 255, 0.14);
+          color: #FFFFFF;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        [data-theme="dark"] .edu-result-badge {
+          background: rgba(255, 255, 255, 0.08);
+          color: #E4E4E7;
+        }
+
+        /* Mobile Indicators */
+        .edu-mobile-indicators {
+          display: none;
+          justify-content: center;
+          gap: 8px;
+          margin-top: 20px;
+        }
+
+        .edu-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 9999px;
+          border: none;
+          padding: 0;
+          background: rgba(113, 113, 122, 0.35);
+          cursor: pointer;
+          transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .edu-dot.active {
+          width: 24px;
+          background: #18181B;
+        }
+
+        [data-theme="dark"] .edu-dot.active {
+          background: #FAFAFA;
+        }
+
+        /* Responsive */
         @media (max-width: 1024px) {
-          .education-cards-row {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+          .edu-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
           }
         }
 
-        @media (max-width: 680px) {
-          .education-cards-row {
-            grid-template-columns: 1fr;
-            gap: 18px;
+        @media (max-width: 768px) {
+          .edu-mobile-nav-buttons {
+            display: flex;
           }
-          .education-card-item {
-            padding: 22px 20px;
+          .edu-cards-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 16px;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+          }
+          .edu-cards-grid::-webkit-scrollbar {
+            display: none;
+          }
+          .edu-card-slot {
+            flex: 0 0 86%;
+            scroll-snap-align: start;
+          }
+          .edu-mobile-indicators {
+            display: flex;
           }
         }
       `}</style>
