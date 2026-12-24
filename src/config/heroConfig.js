@@ -24,7 +24,7 @@ export const HERO_CONFIG = {
   initial: 'R',
   status: 'Open to Opportunities',
   navLinks: [
-    { label: 'About', href: '#about' },
+    { label: 'Journey', href: '#journey' },
     { label: 'Work', href: '#projects' },
     { label: 'Experience', href: '#experience' },
     { label: 'Blogs', href: '#blogs' },

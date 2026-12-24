@@ -2,48 +2,67 @@ import React from 'react';
 import aboutProfileImg from '../../assets/profile/about-profile.jpg';
 
 /**
- * About Component
- * Re-designed to precisely match the user's reference design:
- * Left side: Geometric portrait composition with concentric arches, dot matrix, striped circle, and bottom podium card.
- * Right side: Editorial "About Me" with Personal Profile, Objective timeline nodes, and Values.
+ * Journey Section (formerly About)
+ * - Left Column: Original architectural editorial portrait frame (Rashminda Aluvihare).
+ * - Right Column: Coded curved milestone timeline (easily extensible via `milestones` array).
+ * - Responsive: Stacks cleanly on tablet/mobile; switches timeline to vertical list on mobile.
  */
+const milestones = [
+  {
+    id: 'al',
+    title: 'Advanced Level Examination',
+    details: ['2022 – 2023', 'Bio Technology', 'Results: 1B, 2C'],
+    x: 72,
+    y: 168,
+    align: 'left',
+  },
+  {
+    id: 'banking',
+    title: 'Banking Experience',
+    details: ["People’s Bank"],
+    x: 618,
+    y: 204,
+    align: 'left',
+  },
+  {
+    id: 'higher-ed',
+    title: 'Higher Education',
+    details: ['HNDIT – SLIATE', 'GPA: 3.78'],
+    x: 842,
+    y: 414,
+    align: 'right',
+  },
+  {
+    id: 'internship',
+    title: 'IT Industrial Internship',
+    details: ['Next Professional Chapter'],
+    highlight: 'Seeking Opportunities',
+    x: 242,
+    y: 522,
+    align: 'left',
+  },
+];
+
 export default function About() {
-  const objectives = [
-    'Translate complex business requirements and banking workflows into practical, high-impact digital solutions.',
-    'Bridge the communication gap between business stakeholders, operational teams, and software developers.',
-    'Deliver rigorous SRS, BRD, and BPMN 2.0 process models for reliable enterprise and FinTech platforms.',
-  ];
-
-  const values = [
-    'Analytical Rigour & Process Precision in all financial models and requirement specifications.',
-    'Stakeholder-Centric Collaboration with an adaptive Agile and Scrum mindset.',
-    'Continuous Professional Growth across modern digital banking systems and project governance.',
-  ];
-
   return (
     <section
-      id="about"
-      className="section section-light about-custom-section"
+      id="journey"
+      className="section section-light journey-section"
       style={{
         position: 'relative',
         overflow: 'hidden',
       }}
     >
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <div className="about-custom-grid">
+        <div className="journey-grid">
           {/* ── Left Column: Architectural Editorial Portrait Frame ── */}
           <div className="about-visual-column">
             <div className="about-editorial-stage">
-              {/* Soft Ambient Halo Behind Frame */}
               <div className="about-editorial-glow" aria-hidden="true" />
-
-              {/* Precision Corner Calibration Brackets */}
               <span className="about-corner about-corner--tl" aria-hidden="true" />
               <span className="about-corner about-corner--br" aria-hidden="true" />
 
-              {/* Outer Double-Bezel Gallery Mat */}
               <div className="about-editorial-bezel">
-                {/* Inner Clipped Portrait Container */}
                 <div className="about-editorial-canvas">
                   <img
                     src={aboutProfileImg}
@@ -51,11 +70,7 @@ export default function About() {
                     className="about-editorial-img"
                     loading="eager"
                   />
-
-                  {/* Subtle Cinema Bottom Vignette for Caption Legibility */}
                   <div className="about-editorial-vignette" aria-hidden="true" />
-
-                  {/* Integrated Frosted Monochrome Name Plate */}
                   <div className="about-editorial-caption">
                     <h3 className="about-editorial-name">Rashminda Aluvihare</h3>
                   </div>
@@ -64,75 +79,131 @@ export default function About() {
             </div>
           </div>
 
-          {/* ── Right Column: Editorial Structured Information ── */}
-          <div className="about-content-column">
-            {/* Section Main Title */}
-            <div className="about-title-wrap">
-              <h2 className="about-main-title">About Me</h2>
+          {/* ── Right Column: Coded Curved Journey Timeline ── */}
+          <div className="journey-content-column">
+            <div className="journey-header">
+              <h2 className="journey-title">Journey</h2>
+              <p className="journey-subtitle">Every milestone shapes my next chapter.</p>
             </div>
 
-            {/* 1. Personal Profile */}
-            <div className="about-content-block">
-              <h3 className="about-block-heading">Personal Profile</h3>
-              <p className="about-profile-text">
-                Final-year HNDIT undergraduate at <strong style={{ color: 'var(--color-text-primary)' }}>SLIATE – ATI Dehiwala</strong> and{' '}
-                <strong style={{ color: 'var(--color-text-primary)' }}>IBSL DBF</strong> diploma holder with practical experience in commercial banking operations at People's Bank. Specializing in Requirements Engineering, BPMN/UML workflow modeling, SRS/BRD documentation, and Agile project coordination to bridge business vision with software delivery.
-              </p>
-            </div>
+            {/* Desktop & Tablet: Curved SVG Milestone Timeline */}
+            <div className="journey-desktop-stage" aria-label="Career and education journey timeline">
+              <svg
+                className="journey-curve-svg"
+                viewBox="0 0 1000 620"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="journeyPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="rgba(255,255,255,0.65)" />
+                    <stop offset="45%" stopColor="rgba(255,255,255,0.95)" />
+                    <stop offset="100%" stopColor="rgba(255,255,255,0.55)" />
+                  </linearGradient>
+                  <linearGradient id="journeyPathGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="rgba(24,24,27,0.45)" />
+                    <stop offset="45%" stopColor="rgba(9,9,11,0.92)" />
+                    <stop offset="100%" stopColor="rgba(24,24,27,0.55)" />
+                  </linearGradient>
+                  <filter id="journeyGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
 
-            {/* 2. Objective */}
-            <div className="about-content-block">
-              <h3 className="about-block-heading">Objective</h3>
-              <div className="about-timeline-list">
-                {objectives.map((obj, i) => (
-                  <div key={i} className="about-timeline-item">
-                    <div className="about-timeline-marker">
-                      <span className="timeline-node node-blue" />
-                      {i < objectives.length - 1 && <span className="timeline-connector" />}
+                <path
+                  className="journey-path-glow"
+                  d="M 55 168 C 460 168, 955 182, 955 316 C 955 446, 520 486, 58 552"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                />
+                <path
+                  className="journey-path-core"
+                  d="M 55 168 C 460 168, 955 182, 955 316 C 955 446, 520 486, 58 552"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  filter="url(#journeyGlow)"
+                />
+              </svg>
+
+              {milestones.map((item) => {
+                const leftPct = (item.x / 1000) * 100;
+                const topPct = (item.y / 620) * 100;
+                const isRight = item.align === 'right';
+
+                return (
+                  <div
+                    key={item.id}
+                    className={`journey-pin ${isRight ? 'journey-pin--right' : 'journey-pin--left'}`}
+                    style={{
+                      left: `${leftPct}%`,
+                      top: `${topPct}%`,
+                    }}
+                  >
+                    <div className="journey-label">
+                      <h3 className="journey-label-title">{item.title}</h3>
+                      {item.details.map((line, idx) => (
+                        <p key={idx} className="journey-label-detail">
+                          {line}
+                        </p>
+                      ))}
+                      {item.highlight && (
+                        <p className="journey-label-highlight">{item.highlight}</p>
+                      )}
                     </div>
-                    <div className="about-timeline-content">
-                      <p>{obj}</p>
-                    </div>
+                    <span className="journey-stem" aria-hidden="true" />
+                    <span className="journey-dot" aria-hidden="true" />
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
 
-            {/* 3. Values */}
-            <div className="about-content-block">
-              <h3 className="about-block-heading">Values</h3>
-              <div className="about-timeline-list">
-                {values.map((val, i) => (
-                  <div key={i} className="about-timeline-item">
-                    <div className="about-timeline-marker">
-                      <span className="timeline-node node-indigo" />
-                      {i < values.length - 1 && <span className="timeline-connector" />}
-                    </div>
-                    <div className="about-timeline-content">
-                      <p>{val}</p>
-                    </div>
+            {/* Mobile: Responsive Vertical Timeline */}
+            <div className="journey-mobile-list">
+              {milestones.map((item, idx) => (
+                <div key={item.id} className="journey-mobile-item">
+                  <div className="journey-mobile-rail" aria-hidden="true">
+                    <span className="journey-mobile-dot" />
+                    {idx < milestones.length - 1 && (
+                      <span className="journey-mobile-line" />
+                    )}
                   </div>
-                ))}
-              </div>
+                  <div className="journey-mobile-card">
+                    <h3 className="journey-label-title">{item.title}</h3>
+                    {item.details.map((line, i) => (
+                      <p key={i} className="journey-label-detail">
+                        {line}
+                      </p>
+                    ))}
+                    {item.highlight && (
+                      <p className="journey-label-highlight">{item.highlight}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
       <style>{`
-        .about-custom-section {
+        .journey-section {
           background-color: transparent;
           min-height: 100vh;
           min-height: 100dvh;
           display: flex;
           align-items: center;
-          padding: clamp(78px, 9.5vh, 96px) 0 clamp(28px, 4.5vh, 48px);
+          padding: clamp(82px, 9.5vh, 102px) 0 clamp(36px, 5vh, 56px);
         }
 
-        .about-custom-grid {
+        .journey-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: clamp(36px, 4.5vw, 64px);
+          grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+          gap: clamp(32px, 4vw, 60px);
           align-items: center;
         }
 
@@ -148,7 +219,7 @@ export default function About() {
         .about-editorial-stage {
           position: relative;
           width: 100%;
-          max-width: min(465px, 65vh);
+          max-width: min(420px, 60vh);
           padding: 12px;
           margin: 0 auto;
         }
@@ -167,7 +238,6 @@ export default function About() {
           background: radial-gradient(circle at 50% 48%, rgba(24, 24, 27, 0.14), rgba(113, 113, 122, 0.05) 58%, transparent 78%);
         }
 
-        /* Minimal 1px Corner Calibration Brackets */
         .about-corner {
           position: absolute;
           width: 24px;
@@ -206,7 +276,6 @@ export default function About() {
           transform: translate(3px, 3px);
         }
 
-        /* Outer Frosted Double-Bezel Frame */
         .about-editorial-bezel {
           position: relative;
           z-index: 2;
@@ -245,7 +314,6 @@ export default function About() {
             inset 0 1px 0 rgba(255, 255, 255, 1);
         }
 
-        /* Inner Clipped Portrait Frame */
         .about-editorial-canvas {
           position: relative;
           width: 100%;
@@ -282,7 +350,6 @@ export default function About() {
           z-index: 2;
         }
 
-        /* Integrated Frosted Glass Name Plate */
         .about-editorial-caption {
           position: absolute;
           left: 14px;
@@ -322,148 +389,290 @@ export default function About() {
           color: #09090B;
         }
 
-        /* ── Right Side Content Column (balanced to fit cleanly in 1 viewport) ── */
-        .about-content-column {
+        /* ── Right Side Journey Column ── */
+        .journey-content-column {
           display: flex;
           flex-direction: column;
-          gap: clamp(14px, 2vh, 20px);
-          max-width: 560px;
+          width: 100%;
+          gap: 10px;
         }
 
-        .about-title-wrap {
-          margin-bottom: 0;
+        .journey-header {
+          text-align: left;
+          margin-bottom: 4px;
         }
 
-        .about-main-title {
-          font-size: clamp(2rem, 3.4vw, 2.85rem);
+        .journey-title {
+          font-size: clamp(2rem, 3.2vw, 2.75rem);
           font-weight: 900;
           color: #F4F4F5;
           letter-spacing: -0.035em;
           line-height: 1.1;
-          margin: 0;
+          margin: 0 0 6px;
         }
 
-        [data-theme="light"] .about-main-title {
+        [data-theme="light"] .journey-title {
           color: #09090B !important;
         }
 
-        .about-content-block {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-
-        .about-block-heading {
-          font-size: clamp(1.02rem, 1.3vw, 1.14rem);
-          font-weight: 800;
-          color: #F4F4F5;
-          letter-spacing: -0.02em;
+        .journey-subtitle {
+          font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+          font-weight: 500;
+          color: rgba(244, 244, 245, 0.74);
+          letter-spacing: -0.01em;
           margin: 0;
         }
 
-        [data-theme="light"] .about-block-heading {
-          color: #09090B !important;
+        [data-theme="light"] .journey-subtitle {
+          color: rgba(24, 24, 27, 0.7);
         }
 
-        .about-profile-text {
-          font-size: clamp(0.88rem, 1.02vw, 0.94rem);
-          color: #A1A1AA;
-          line-height: 1.58;
-          margin: 0;
+        /* ── Desktop Curved Stage ── */
+        .journey-desktop-stage {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 1000 / 620;
         }
 
-        [data-theme="light"] .about-profile-text {
-          color: #3F3F46 !important;
+        .journey-curve-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+          pointer-events: none;
         }
 
-        /* Timeline / Connected Nodes */
-        .about-timeline-list {
-          display: flex;
-          flex-direction: column;
-          margin-top: 2px;
+        .journey-path-glow {
+          stroke: rgba(255, 255, 255, 0.14);
         }
 
-        .about-timeline-item {
-          display: flex;
-          align-items: stretch;
-          gap: 13px;
+        .journey-path-core {
+          stroke: url(#journeyPathGrad);
         }
 
-        .about-timeline-marker {
+        [data-theme="light"] .journey-path-glow {
+          stroke: rgba(9, 9, 11, 0.08);
+        }
+
+        [data-theme="light"] .journey-path-core {
+          stroke: url(#journeyPathGradLight);
+        }
+
+        .journey-pin {
+          position: absolute;
+          transform: translate(-50%, -50%);
           display: flex;
           flex-direction: column;
           align-items: center;
-          width: 14px;
-          flex-shrink: 0;
+          z-index: 2;
         }
 
-        .timeline-node {
-          width: 10px;
-          height: 10px;
+        .journey-dot {
+          width: 15px;
+          height: 15px;
           border-radius: 50%;
-          margin-top: 5px;
+          background: #FFFFFF;
+          box-shadow:
+            0 0 0 5px rgba(255, 255, 255, 0.2),
+            0 0 16px rgba(255, 255, 255, 0.55);
+          flex-shrink: 0;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        [data-theme="light"] .journey-dot {
+          background: #09090B;
+          box-shadow:
+            0 0 0 5px rgba(9, 9, 11, 0.14),
+            0 0 14px rgba(9, 9, 11, 0.25);
+        }
+
+        .journey-pin:hover .journey-dot {
+          transform: scale(1.22);
+        }
+
+        .journey-stem {
+          position: absolute;
+          bottom: 50%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 1.5px;
+          height: clamp(22px, 2.8vw, 34px);
+          background: linear-gradient(to top, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3));
+          pointer-events: none;
+        }
+
+        [data-theme="light"] .journey-stem {
+          background: linear-gradient(to top, rgba(9, 9, 11, 0.75), rgba(9, 9, 11, 0.25));
+        }
+
+        .journey-label {
+          position: absolute;
+          bottom: calc(50% + clamp(28px, 3.4vw, 42px));
+          width: max-content;
+          max-width: clamp(180px, 20vw, 260px);
+          transition: transform 0.25s ease;
+        }
+
+        .journey-pin--left .journey-label {
+          left: -10px;
+          text-align: left;
+        }
+
+        .journey-pin--right .journey-label {
+          right: -10px;
+          text-align: right;
+        }
+
+        .journey-pin:hover .journey-label {
+          transform: translateY(-3px);
+        }
+
+        .journey-label-title {
+          font-family: var(--font-display, inherit);
+          font-size: clamp(0.86rem, 1.08vw, 1.06rem);
+          font-weight: 800;
+          color: #FFFFFF;
+          letter-spacing: -0.02em;
+          line-height: 1.25;
+          margin: 0 0 3px;
+          white-space: nowrap;
+        }
+
+        [data-theme="light"] .journey-label-title {
+          color: #09090B;
+        }
+
+        .journey-label-detail {
+          font-size: clamp(0.75rem, 0.88vw, 0.86rem);
+          color: rgba(228, 228, 231, 0.78);
+          line-height: 1.38;
+          margin: 0;
+        }
+
+        [data-theme="light"] .journey-label-detail {
+          color: rgba(39, 39, 42, 0.8);
+        }
+
+        .journey-label-highlight {
+          font-size: clamp(0.75rem, 0.88vw, 0.85rem);
+          font-weight: 600;
+          color: #6EE7B7;
+          line-height: 1.4;
+          margin: 2px 0 0;
+        }
+
+        [data-theme="light"] .journey-label-highlight {
+          color: #059669;
+        }
+
+        /* ── Mobile Vertical Timeline ── */
+        .journey-mobile-list {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          margin-top: 8px;
+        }
+
+        .journey-mobile-item {
+          display: flex;
+          align-items: stretch;
+          gap: 16px;
+        }
+
+        .journey-mobile-rail {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 20px;
           flex-shrink: 0;
         }
 
-        .node-blue {
-          background: #18181B;
-          box-shadow: 0 0 0 3.5px rgba(24, 24, 27, 0.2);
+        .journey-mobile-dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18), 0 0 12px rgba(255, 255, 255, 0.45);
+          margin-top: 8px;
+          flex-shrink: 0;
         }
 
-        .node-indigo {
-          background: #27272A;
-          box-shadow: 0 0 0 3.5px rgba(39, 39, 42, 0.2);
+        [data-theme="light"] .journey-mobile-dot {
+          background: #09090B;
+          box-shadow: 0 0 0 5px rgba(9, 9, 11, 0.12);
         }
 
-        .timeline-connector {
+        .journey-mobile-line {
           width: 2px;
-          background: #27272A;
           flex-grow: 1;
-          margin: 3px 0;
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.18));
+          margin: 6px 0 2px;
         }
 
-        .about-timeline-content {
-          padding-bottom: clamp(7px, 1vh, 10px);
+        [data-theme="light"] .journey-mobile-line {
+          background: linear-gradient(to bottom, rgba(9, 9, 11, 0.45), rgba(9, 9, 11, 0.12));
         }
 
-        .about-timeline-item:last-child .about-timeline-content {
-          padding-bottom: 0;
+        .journey-mobile-card {
+          flex: 1;
+          padding: 14px 18px;
+          margin-bottom: 16px;
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
         }
 
-        .about-timeline-content p {
-          font-size: clamp(0.85rem, 0.98vw, 0.91rem);
-          color: #E4E4E7;
-          line-height: 1.5;
-          margin: 0;
-          font-weight: 500;
+        .journey-mobile-item:last-child .journey-mobile-card {
+          margin-bottom: 0;
         }
 
-        [data-theme="light"] .about-timeline-content p {
-          color: #27272A;
+        [data-theme="light"] .journey-mobile-card {
+          background: rgba(255, 255, 255, 0.85);
+          border-color: rgba(9, 9, 11, 0.1);
+          box-shadow: 0 8px 24px rgba(9, 9, 11, 0.06);
         }
 
-        /* Responsive */
+        /* ── Responsive ── */
         @media (max-width: 960px) {
-          .about-custom-section {
+          .journey-section {
             min-height: auto;
-            display: block;
-            padding: 56px 0 72px;
+            padding: 64px 0 64px;
           }
-          .about-custom-grid {
+          .journey-grid {
             grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 36px;
           }
           .about-editorial-stage {
-            max-width: 360px;
+            max-width: 340px;
           }
-          .about-content-column {
-            max-width: none;
+          .journey-header {
+            text-align: center;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .journey-desktop-stage {
+            display: none;
+          }
+          .journey-mobile-list {
+            display: flex;
+          }
+          .journey-label-title {
+            white-space: normal;
+            font-size: 1.02rem;
+          }
+          .journey-label-detail,
+          .journey-label-highlight {
+            font-size: 0.88rem;
           }
         }
 
         @media (max-width: 600px) {
           .about-editorial-stage {
-            max-width: 320px;
+            max-width: 300px;
             padding: 10px;
           }
           .about-editorial-bezel {

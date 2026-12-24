@@ -10,7 +10,7 @@ export default function Navbar({ theme = 'light', toggleTheme }) {
 
   const navItems = [
     { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
+    { label: 'Journey', href: '#journey' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Education', href: '#education' },
@@ -24,7 +24,7 @@ export default function Navbar({ theme = 'light', toggleTheme }) {
   // Track active section while scrolling
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'experience', 'projects', 'education', 'certifications', 'skills', 'activities', 'blogs', 'contact'];
+      const sections = ['home', 'journey', 'experience', 'projects', 'education', 'certifications', 'skills', 'activities', 'blogs', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
