@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronsDown } from 'lucide-react';
 import './editorial-cutout-hero.css';
 
 const LERP_FACTOR = 0.085;
@@ -243,6 +243,40 @@ export default function EditorialCutoutHero() {
           </div>
         </div>
       </div>
+
+      {/* Bottom Explore Scroll Indicator (all devices) */}
+      <a
+        href="#about"
+        className="editorial-hero-explore"
+        aria-label="Scroll to explore About section"
+      >
+        <span className="editorial-hero-explore-label">EXPLORE</span>
+        <svg
+          className="editorial-hero-explore-line"
+          viewBox="0 0 320 20"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="exploreLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="28%" stopColor="currentColor" stopOpacity="0.65" />
+              <stop offset="50%" stopColor="currentColor" stopOpacity="0.22" />
+              <stop offset="72%" stopColor="currentColor" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 2 H138 L160 18 L182 2 H320"
+            stroke="url(#exploreLineGrad)"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <ChevronsDown size={20} strokeWidth={2.2} className="editorial-hero-explore-icon" aria-hidden="true" />
+      </a>
     </section>
   );
 }

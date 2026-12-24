@@ -225,42 +225,27 @@ export default function Contact() {
                 </button>
               </div>
             ) : status === 'success' ? (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
-                  padding: '50px 20px',
-                  gap: '16px',
-                }}
-              >
-                <div
-                  style={{
-                    background: 'rgba(24, 24, 27, 0.12)',
-                    padding: '18px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1.5px solid rgba(24, 24, 27, 0.25)',
-                    boxShadow: '0 8px 24px rgba(24, 24, 27, 0.2)',
-                  }}
-                >
-                  <CheckCircle2 size={46} style={{ color: '#18181B' }} />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-text-primary)', letterSpacing: '-0.02em', margin: 0 }}>
+                  Send a Message
+                </h3>
+                <div className="contact-success-box">
+                  <div className="contact-success-header">
+                    <CheckCircle2 size={20} strokeWidth={2.2} style={{ color: '#10B981', flexShrink: 0 }} />
+                    <span>Message Sent!</span>
+                  </div>
+                  <p className="contact-success-text">
+                    Thank you! Your message has been sent directly to{' '}
+                    <strong>rashmindaluvihare@gmail.com</strong>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="contact-success-btn"
+                  >
+                    Send Another
+                  </button>
                 </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-text-primary)', margin: 0 }}>Message Sent Successfully!</h3>
-                <p style={{ color: 'var(--color-text-secondary)', maxWidth: '420px', fontSize: '0.96rem', lineHeight: 1.6 }}>
-                  Thank you for reaching out, Rashminda has received your message and will respond promptly.
-                </p>
-                <button
-                  onClick={() => setStatus('idle')}
-                  className="btn-primary"
-                  style={{ marginTop: '12px' }}
-                >
-                  Send Another Message
-                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -602,6 +587,73 @@ export default function Contact() {
           color: #A1A1AA;
           transition: all 0.2s ease;
           flex-shrink: 0;
+        }
+
+        .contact-success-box {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 20px 22px;
+          border-radius: 14px;
+          background: rgba(16, 185, 129, 0.08);
+          border: 1px solid rgba(16, 185, 129, 0.35);
+          text-align: left;
+        }
+
+        .contact-success-header {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #059669;
+          font-size: 1.05rem;
+          font-weight: 800;
+          letter-spacing: -0.01em;
+        }
+
+        [data-theme="dark"] .contact-success-header {
+          color: #10B981;
+        }
+
+        .contact-success-text {
+          margin: 0;
+          font-size: 0.92rem;
+          line-height: 1.55;
+          color: var(--color-text-secondary);
+        }
+
+        .contact-success-text strong {
+          color: var(--color-text-primary);
+          font-weight: 700;
+        }
+
+        .contact-success-btn {
+          margin-top: 4px;
+          padding: 9px 18px;
+          border-radius: 10px;
+          background: rgba(24, 24, 27, 0.08);
+          border: 1px solid rgba(24, 24, 27, 0.16);
+          color: var(--color-text-primary);
+          font-size: 0.86rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .contact-success-btn:hover {
+          background: rgba(24, 24, 27, 0.14);
+          transform: translateY(-1px);
+        }
+
+        [data-theme="dark"] .contact-success-btn {
+          background: rgba(255, 255, 255, 0.08);
+          border-color: rgba(255, 255, 255, 0.16);
+          color: #FAFAFA;
+        }
+
+        [data-theme="dark"] .contact-success-btn:hover {
+          background: rgba(255, 255, 255, 0.14);
+          border-color: rgba(255, 255, 255, 0.28);
         }
 
         @media (max-width: 960px) {
