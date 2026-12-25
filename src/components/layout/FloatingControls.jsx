@@ -17,43 +17,6 @@ export default function FloatingControls() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Hide floating dock & scroll-to-top button on mobile while viewing the #contact form section
-  useEffect(() => {
-    const contactEl = document.getElementById('contact');
-    let isContactInView = false;
-
-    const updateVisibility = () => {
-      const isMobile = window.innerWidth <= 767;
-      if (isMobile && isContactInView) {
-        document.body.classList.add('keyboard-open');
-      } else {
-        document.body.classList.remove('keyboard-open');
-      }
-    };
-
-    let observer;
-    if (contactEl && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          isContactInView = entries[0]?.isIntersecting ?? false;
-          updateVisibility();
-        },
-        {
-          threshold: 0.15,
-        }
-      );
-      observer.observe(contactEl);
-    }
-
-    window.addEventListener('resize', updateVisibility);
-
-    return () => {
-      document.body.classList.remove('keyboard-open');
-      if (observer) observer.disconnect();
-      window.removeEventListener('resize', updateVisibility);
-    };
-  }, []);
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
