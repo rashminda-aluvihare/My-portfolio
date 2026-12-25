@@ -1,6 +1,6 @@
 import React from 'react';
 
-const WHATSAPP_NUMBER = '94779743901';
+const WHATSAPP_NUMBER = '94706176697';
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20Rashminda,%20I%20saw%20your%20portfolio!`;
 const QR_CODE_URL = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&color=111114&bgcolor=f4f4f5&data=${encodeURIComponent(
   WHATSAPP_URL
@@ -93,7 +93,7 @@ export default function DigitalConnectCard() {
             <div className="digital-card-qr-box">
               <img
                 src={QR_CODE_URL}
-                alt="WhatsApp QR Code for +94 77 974 3901"
+                alt="WhatsApp QR Code for +94 70 617 6697"
                 className="digital-card-qr-img"
                 width="140"
                 height="140"
