@@ -161,31 +161,6 @@ export default function About() {
                 );
               })}
             </div>
-
-            {/* Mobile: Responsive Vertical Timeline */}
-            <div className="journey-mobile-list">
-              {milestones.map((item, idx) => (
-                <div key={item.id} className="journey-mobile-item">
-                  <div className="journey-mobile-rail" aria-hidden="true">
-                    <span className="journey-mobile-dot" />
-                    {idx < milestones.length - 1 && (
-                      <span className="journey-mobile-line" />
-                    )}
-                  </div>
-                  <div className="journey-mobile-card">
-                    <h3 className="journey-label-title">{item.title}</h3>
-                    {item.details.map((line, i) => (
-                      <p key={i} className="journey-label-detail">
-                        {line}
-                      </p>
-                    ))}
-                    {item.highlight && (
-                      <p className="journey-label-highlight">{item.highlight}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>
@@ -655,18 +630,47 @@ export default function About() {
 
         @media (max-width: 768px) {
           .journey-desktop-stage {
-            display: none;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1000 / 640;
+            margin-top: 8px;
           }
-          .journey-mobile-list {
-            display: flex;
+          .journey-dot {
+            width: 10px;
+            height: 10px;
+            box-shadow:
+              0 0 0 3.5px rgba(255, 255, 255, 0.2),
+              0 0 10px rgba(255, 255, 255, 0.5);
+          }
+          [data-theme="light"] .journey-dot {
+            box-shadow:
+              0 0 0 3.5px rgba(9, 9, 11, 0.14),
+              0 0 10px rgba(9, 9, 11, 0.22);
+          }
+          .journey-stem {
+            height: clamp(14px, 4vw, 24px);
+            width: 1.2px;
+          }
+          .journey-label {
+            bottom: calc(50% + clamp(18px, 4.8vw, 30px));
+            max-width: 44vw;
+          }
+          .journey-pin--left .journey-label {
+            left: -6px;
+          }
+          .journey-pin--right .journey-label {
+            right: -6px;
           }
           .journey-label-title {
+            font-size: clamp(0.62rem, 2.7vw, 0.84rem);
             white-space: normal;
-            font-size: 1.02rem;
+            line-height: 1.2;
+            margin-bottom: 2px;
           }
           .journey-label-detail,
           .journey-label-highlight {
-            font-size: 0.88rem;
+            font-size: clamp(0.54rem, 2.2vw, 0.72rem);
+            line-height: 1.28;
           }
         }
 
