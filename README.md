@@ -14,7 +14,7 @@
 
   ---
 
-  <h3>🌐 <a href="https://rashmindaluvihare.vercel.app/">Live Web Portfolio Preview</a></h3>
+  <h3>🌐 <a href="https://rashminda.vercel.app/">Live Web Portfolio Preview</a></h3>
 
 </div>
 

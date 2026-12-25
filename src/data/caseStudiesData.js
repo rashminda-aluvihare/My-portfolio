@@ -245,7 +245,7 @@ export const caseStudiesData = {
     date: 'Personal Portfolio Project',
     image: portfolioProjectImg,
     github: 'https://github.com/rashminda-aluvihare/My-portfolio',
-    demo: 'https://rashmindaluvihare.vercel.app/',
+    demo: 'https://rashminda.vercel.app/',
     tags: ['React 19', 'Vite', 'JavaScript (ES6+)', 'CSS3 Custom Properties', 'Lucide Icons', 'Vercel CDN'],
     contribution: {
       title: 'My Individual Contribution',
