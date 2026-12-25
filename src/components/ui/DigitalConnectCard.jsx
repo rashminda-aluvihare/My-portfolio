@@ -75,8 +75,6 @@ export default function DigitalConnectCard() {
               <path d="M14.5 19.5C18.3 15.7 18.3 8.3 14.5 4.5" stroke="rgba(244,244,245,0.7)" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </div>
-
-          <span className="digital-card-connect-label">LET&apos;S CONNECT</span>
         </div>
 
         {/* Middle Row: Name + Tagline | Scannable WhatsApp QR */}
