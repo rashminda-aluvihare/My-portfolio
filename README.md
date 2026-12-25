@@ -173,7 +173,7 @@ npm run build
 ## 📩 Contact & Connect
 
 - 📧 **Email**: [rashmindaluvihare@gmail.com](mailto:rashmindaluvihare@gmail.com)
-- 📱 **WhatsApp / Mobile**: [+94 70 617 6697](https://wa.me/94706176697)
+- 📱 **WhatsApp**: [Chat on WhatsApp](https://wa.me/message/WYB6N3FR5DJGH1)
 - 💼 **LinkedIn**: [Rashminda Aluvihare](https://www.linkedin.com/in/rashmindaaluvihare)
 - 🐙 **GitHub**: [@rashminda-aluvihare](https://github.com/rashminda-aluvihare)
 

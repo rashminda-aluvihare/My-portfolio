@@ -75,7 +75,7 @@ export default function FloatingControls() {
 
         {/* WhatsApp */}
         <a
-          href="https://wa.me/94706176697?text=Hi%20Rashminda,%20I%20saw%20your%20portfolio!"
+          href="https://wa.me/message/WYB6N3FR5DJGH1"
           target="_blank"
           rel="noreferrer"
           className="floating-social-btn floating-social-btn-4 floating-social-btn--brand"
